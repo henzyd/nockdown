@@ -2,7 +2,6 @@ class_name ArcherEnemy
 extends PegEnemy
 ## A peg archer: shoots back at the player after a visible glint and a
 ## 0.6 s wind-up (docs/GDD.md §3.2). Stun or a topple cancels the wind-up.
-# PLACEHOLDER: flat-shape bow and glint (docs/ROADMAP.md M1).
 
 ## Where the archer aims (the player's hurtbox centre), in global coordinates.
 var target := Vector2.ZERO
@@ -12,6 +11,7 @@ var rng := RandomNumberGenerator.new()
 
 func _init(p_fall_y: float, p_config: EnemyConfig, p_target: Vector2, p_seed := 0) -> void:
 	super(p_fall_y, p_config.archer_health, p_config)
+	kind = "archer"
 	target = p_target
 	brain = ArcherBrain.new(p_config)
 	rng.seed = p_seed
@@ -23,8 +23,16 @@ func bow_position() -> Vector2:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if brain.tick(delta, can_act()) == ArcherBrain.Event.SHOOT:
-		_loose()
+	match brain.tick(delta, can_act()):
+		ArcherBrain.Event.GLINT:
+			Audio.play(&"glint")
+		ArcherBrain.Event.SHOOT:
+			_loose()
+
+
+func _update_art() -> void:
+	super()
+	art.set_windup(0.0 if is_down else brain.windup_ratio())
 
 
 func _loose() -> void:
@@ -41,15 +49,4 @@ func _loose() -> void:
 	arrow.rotation = velocity.angle()
 	arrow.linear_velocity = velocity
 	get_parent().add_child(arrow)
-
-
-func _draw() -> void:
-	super()
-	draw_arc(Vector2(-34, -20), 30.0, PI - 1.1, PI + 1.1, 14, EDGE, 5.0)
-	var windup := brain.windup_ratio()
-	if windup > 0.0 and not is_down:
-		var r := 6.0 + 10.0 * windup
-		var c := Vector2(-40, -48)
-		draw_line(c - Vector2(r, 0), c + Vector2(r, 0), BRASS, 4.0)
-		draw_line(c - Vector2(0, r), c + Vector2(0, r), BRASS, 4.0)
-		draw_circle(c, 4.0 + 2.0 * windup, Color.WHITE)
+	Audio.play(&"enemy_loose", 0.9)

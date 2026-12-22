@@ -4,15 +4,13 @@ extends RigidBody2D
 ## and shove it; it is out of the fight when its health runs out, it falls
 ## off the stage or it stays toppled (docs/GDD.md §3.2). The plain peg is a
 ## training dummy; ArcherEnemy, ShieldEnemy and RunnerEnemy extend it.
-# PLACEHOLDER: drawn as flat shapes until the peg-figure art lands (docs/ROADMAP.md M1).
+## The body is a PegFigureArt (turned-wood sprites) standing with its base on the
+## bottom of the collision capsule; health bar and stun stars are drawn above it.
 
 signal knocked_down(enemy: PegEnemy)
 signal hit_taken(enemy: PegEnemy, zone: HitZones.Zone, damage: float, arrowhead_id: StringName)
 
 const BODY := Color("#C8401F")
-const BODY_EDGE := Color("#7A2410")
-const HEAD := Color("#E8C49A")
-const EDGE := Color("#6B4226")
 const INK := Color("#1E2230")
 const BRASS := Color("#D9A441")
 const TOPPLE_ANGLE := 1.1  # radians from upright
@@ -33,6 +31,8 @@ var health: EnemyHealth
 var config: EnemyConfig
 var _toppled_for := 0.0
 var _flash := 0.0
+var art: PegFigureArt
+var _overlay: Node2D  # health bar and stun stars, drawn over the art
 
 
 func _init(p_fall_y := 1200.0, p_max_health := 3.0, p_config: EnemyConfig = null) -> void:
@@ -57,6 +57,15 @@ func _init(p_fall_y := 1200.0, p_max_health := 3.0, p_config: EnemyConfig = null
 	body_entered.connect(_on_body_entered)
 
 
+func _ready() -> void:
+	art = PegFigureArt.new(kind)
+	art.position = Vector2(0, HEIGHT / 2.0)  # base bottom = capsule bottom
+	add_child(art)
+	_overlay = Node2D.new()
+	_overlay.draw.connect(_draw_overlay)
+	add_child(_overlay)
+
+
 func is_upright() -> bool:
 	return absf(wrapf(rotation, -PI, PI)) < UPRIGHT_ANGLE
 
@@ -69,6 +78,7 @@ func can_act() -> bool:
 func _physics_process(delta: float) -> void:
 	_flash = maxf(0.0, _flash - delta)
 	health.tick(delta)
+	_update_art()
 	if is_down:
 		return
 	if global_position.y > fall_y:
@@ -80,7 +90,7 @@ func _physics_process(delta: float) -> void:
 			_go_down()
 	else:
 		_toppled_for = 0.0
-	queue_redraw()
+	_overlay.queue_redraw()
 
 
 func _on_body_entered(body: Node) -> void:
@@ -95,28 +105,53 @@ func _on_body_entered(body: Node) -> void:
 	if zone == HitZones.Zone.CHEST:
 		apply_central_impulse(arrow.last_velocity * arrow.mass * config.chest_shove_bonus)
 	_flash = 0.15
+	_hit_effects(zone, arrow)
 	hit_taken.emit(self, zone, damage, arrow.arrowhead_id)
 	if health.is_defeated():
 		_go_down()
 
 
+func _hit_effects(zone: HitZones.Zone, arrow: Arrow) -> void:
+	var at := arrow.tip_position()
+	if zone == HitZones.Zone.SHIELD:
+		Audio.play(&"hit_shield")
+		Fx.sparks(get_parent(), at, arrow.last_velocity)
+		return
+	Audio.play(&"hit_peg")
+	Fx.splinters(get_parent(), at, arrow.last_velocity, BODY)
+	if zone == HitZones.Zone.HEAD:
+		Fx.twinkle(get_parent(), to_global(Vector2(0, -38)))
+
+
 func _go_down() -> void:
 	is_down = true
 	modulate = Color(1, 1, 1, 0.55)
+	art.set_down()
+	_overlay.queue_redraw()
+	Audio.play(&"knockdown")
+	if global_position.y < fall_y:  # still on screen: a puff where it lies
+		Fx.dust(get_parent(), global_position + Vector2(0, 30))
 	knocked_down.emit(self)
 
 
-func _draw() -> void:
-	var body_color := BODY.lerp(Color.WHITE, 0.6) if _flash > 0.0 else BODY
-	draw_rect(Rect2(-22, -18, 44, 74), body_color)
-	draw_rect(Rect2(-22, -18, 44, 74), BODY_EDGE, false, 4.0)
-	draw_circle(Vector2(0, -38), 20.0, HEAD)
-	draw_arc(Vector2(0, -38), 20.0, 0.0, TAU, 32, EDGE, 4.0)
-	if not is_down and health.health < health.max_health:
-		draw_rect(Rect2(-26, -72, 52, 6), Color(INK, 0.25))
-		draw_rect(Rect2(-26, -72, 52 * health.ratio(), 6), BODY)
-	if health.is_stunned() and not is_down:
+## Hit flash, face and wind-up follow the enemy's state (a stunned peg sees spirals).
+func _update_art() -> void:
+	if is_down:
+		return
+	art.set_flash(_flash > 0.0)
+	art.set_eyes(&"spiral" if health.is_stunned() else art.normal_eyes())
+
+
+func _draw_overlay() -> void:
+	if is_down:
+		return
+	var top := HEIGHT / 2.0 + art.top_y()  # hat tip, in this body's frame
+	if health.health < health.max_health:
+		var y := top - 26.0  # above the stun stars
+		_overlay.draw_rect(Rect2(-26, y, 52, 6), Color(INK, 0.25))
+		_overlay.draw_rect(Rect2(-26, y, 52 * health.ratio(), 6), BODY)
+	if health.is_stunned():
 		var t := Time.get_ticks_msec() / 200.0
 		for i in 3:
 			var a := t + i * TAU / 3.0
-			draw_circle(Vector2(cos(a) * 22.0, -66 + sin(a) * 5.0), 4.0, BRASS)
+			_overlay.draw_circle(Vector2(cos(a) * 22.0, top - 6.0 + sin(a) * 5.0), 4.0, BRASS)
