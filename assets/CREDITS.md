@@ -31,6 +31,7 @@ came from.
 | `assets/audio/sfx/kenney_impact_sounds/` (25 files) | Impact Sounds 1.0 | Kenney | `kenney/impact-sounds/` | [kenney.nl/assets/impact-sounds](https://kenney.nl/assets/impact-sounds) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/sfx/kenney_interface_sounds/` (5 files) | Interface Sounds | Kenney | `kenney/interface-sounds/` | [kenney.nl/assets/interface-sounds](https://kenney.nl/assets/interface-sounds) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/sfx/kenney_ui_audio/` (4 files) | UI Audio | Kenney | `kenney/ui-audio/` | [kenney.nl/assets/ui-audio](https://kenney.nl/assets/ui-audio) | CC0 1.0 | 2026-12-22 |
+| `assets/audio/music/kenney_music_jingles/` (2 files) | Music Jingles (Pizzicato) | Kenney | `kenney/music-jingles/` | [kenney.nl/assets/music-jingles](https://kenney.nl/assets/music-jingles) | CC0 1.0 | 2026-12-22 |
 
 ## Sprites, textures and UI
 
