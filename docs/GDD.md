@@ -40,6 +40,12 @@ build in the Workshop → harder stages and new regions.
 - Out of the stage (falls off, into water, off the table) = out, whatever its health.
   Toppled and staying down = out (greybox rule: tilted past 1.1 rad for 0.6 s).
 - The player never falls; enemy shots wind up visibly (glint, then 0.6 s).
+- Numbers (`data/config/enemies.tres`): a Blunt arrow bites for 1; head ×2, chest ×1
+  (plus an extra shove), legs ×0.5 and a 2 s trip. Arrows slower than 350 px/s at impact
+  only shove. Each arrow deals damage once. Health: dummy 3, archer 3, shield bearer 3,
+  runner 2. Health 0 = out, like falling.
+- Player: 3 health; each enemy arrow that lands costs 1. Enemy arrows fly through enemies
+  and clash with the player's arrows in the air. Defeat → tap to retry, no ads.
 
 ### 3.3 Props and stacks
 
@@ -64,7 +70,14 @@ Spring (one bounce). Two arrowhead slots per stage.
 
 ### 3.5 Enemies (launch)
 
-Peg archer · Shield bearer · Lobber · Runner · Balloon rider · Stilt walker ·
+| Enemy | Behaviour (M1) |
+|---|---|
+| Training dummy | Stands still. Stage 1 only |
+| Peg archer | Waits 3 s, glints, winds up 0.6 s, shoots at the player; 4 s between shots. Stun or a topple cancels the wind-up |
+| Shield bearer | Front shield blocks damage but not the shove; the head and back are open |
+| Runner | Walks its patrol (110 px/s), keeping its balance; a hit staggers it, a leg hit trips it |
+
+Launch roster: Peg archer · Shield bearer · Lobber · Runner · Balloon rider · Stilt walker ·
 Boss: tower captain (dismantle its tower). One new threat per stage, taught alone
 first; never two new threats together.
 

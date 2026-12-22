@@ -14,9 +14,11 @@
 Acceptance: a stranger can install a build, finish 10 stages of the Workshop bench,
 and understand knockdown without text.
 
-- Stage data format (JSON or `.tres`) and a loader; sandbox becomes stage 1.
-- Enemies: peg archer (shoots back with wind-up), shield bearer, runner. Health,
-  head/chest/leg hit zones.
+- ✅ Stage data format (JSON, docs/ARCHITECTURE.md §6), loader, validator and builder; the
+  sandbox is now stage `w01_s001`. Shipped-stage regression test.
+- ✅ Enemies: peg archer (shoots back with wind-up), shield bearer, runner. Health,
+  head/chest/leg hit zones, trip stun. Player health and defeat/retry (stars still to do).
+  Stages w01_s002–s004 teach one enemy each.
 - Arrowheads: Blunt and one special with per-stage uses; selector UI.
 - Player health, defeat and clear flow, three-star result.
 - Hub screen (Play, side modes greyed out), pause menu.
@@ -25,9 +27,11 @@ and understand knockdown without text.
 
 ### Placeholders to replace in M1
 
-- `src/gameplay/sandbox_stage.gd`: layout built in code; player is a drawing, not a body.
+- `src/gameplay/stage.gd`: player is a drawing, not a body; HUD drawn in code.
+- `src/gameplay/view/surface.gd`: flat colour blocks for the tabletop, perch and shelves.
 - `src/gameplay/view/crate.gd`, `peg_enemy.gd`, `arrow.gd`: flat-shape art; crates vanish on break.
-- `PegEnemy`: no health or attacks yet.
+- `PegEnemy` and its subclasses: flat shapes; no hit sparks, sounds or knock-down animation.
+- Archer glint is a small brass cross; needs a stronger tell once art lands.
 
 ## M2 · Soft launch
 

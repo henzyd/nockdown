@@ -7,9 +7,10 @@ You are a carved wooden archer on a tabletop toy theatre. Drag back to aim (time
 while you draw), release to loose, and knock rival peg-figures off their perches, topple
 the crates under them or cut the rope that holds them up.
 
-**Status:** M0 (project setup) done. A greybox sandbox stage is playable on desktop:
-drag-to-shoot, focus slow-mo, a crate tower with breakable and sturdy crates, three peg
-enemies and a knockdown counter. 12 passing tests. Next: M1 vertical slice. The design is
+**Status:** M1 vertical slice in progress. Four Workshop stages are playable on desktop
+(data files in `data/stages/`): drag-to-shoot, focus slow-mo, breakable and sturdy crates,
+hit zones, and three enemy types (peg archer, shield bearer, runner) plus training
+dummies. Player health with defeat and retry. 54 passing tests. The design is
 on the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a); see
 [docs/ROADMAP.md](docs/ROADMAP.md).
 

@@ -53,7 +53,8 @@ and the **wooden toy-theatre** world.
 2. **Config is data.** Tunables live in `data/config/*.tres` (e.g. `combat.tres`,
    loaded by the `Config` autoload), never as magic numbers in scripts.
 3. **Data-driven stages** (from milestone 1): stages become data files, not code.
-   The current `src/gameplay/sandbox_stage.gd` is a greybox placeholder.
+   Stage files live in `data/stages/` (schema in docs/ARCHITECTURE.md §6) and are played by
+   `src/gameplay/stage.tscn`.
 4. **Small scripts.** Aim under ~300 lines; one responsibility each.
 5. **Mobile first.** 60 fps on a mid-range 2021 Android phone. Touch targets ≥ 48 dp.
    Respect safe areas. Support 16:9 to 21:9 landscape (base viewport 1920×1080,
