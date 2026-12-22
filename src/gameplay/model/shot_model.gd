@@ -39,3 +39,21 @@ static func preview_points(origin: Vector2, velocity: Vector2, gravity: float, c
 		var t := shown_sec * float(i + 1) / float(config.preview_dots)
 		points.append(position_at(origin, velocity, gravity, t))
 	return points
+
+
+## Launch velocity at a fixed `speed` that lands on `target` (for enemy
+## shots). Picks the flatter arc unless `high_arc`. Returns Vector2.ZERO when
+## the target is out of reach at that speed.
+static func solve_launch(origin: Vector2, target: Vector2, speed: float, gravity: float, high_arc := false) -> Vector2:
+	var dx := target.x - origin.x
+	var rise := origin.y - target.y  # positive when the target is higher
+	var distance := absf(dx)
+	if distance < 0.001 or speed <= 0.0 or gravity <= 0.0:
+		return Vector2.ZERO
+	var s2 := speed * speed
+	var root := s2 * s2 - gravity * (gravity * distance * distance + 2.0 * rise * s2)
+	if root < 0.0:
+		return Vector2.ZERO
+	var tan_angle := (s2 + (sqrt(root) if high_arc else -sqrt(root))) / (gravity * distance)
+	var angle := atan(tan_angle)
+	return Vector2(signf(dx) * speed * cos(angle), -speed * sin(angle))

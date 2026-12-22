@@ -56,3 +56,20 @@ func test_preview_shows_only_a_fraction_of_the_flight() -> void:
 func test_arc_falls_under_gravity() -> void:
 	var p1 := ShotModel.position_at(Vector2.ZERO, Vector2(500, 0), 980.0, 1.0)
 	assert_almost_eq(p1, Vector2(500, 490), Vector2(0.01, 0.01))
+
+
+func test_solve_launch_hits_the_target() -> void:
+	var origin := Vector2(1500, 700)
+	var target := Vector2(300, 760)
+	var g := 980.0
+	for high in [false, true]:
+		var v := ShotModel.solve_launch(origin, target, 1150.0, g, high)
+		assert_ne(v, Vector2.ZERO)
+		assert_almost_eq(v.length(), 1150.0, 0.5)
+		var t := (target.x - origin.x) / v.x
+		var landed := ShotModel.position_at(origin, v, g, t)
+		assert_almost_eq(landed.y, target.y, 1.0, "arc high=%s lands on target" % high)
+
+
+func test_solve_launch_out_of_reach() -> void:
+	assert_eq(ShotModel.solve_launch(Vector2.ZERO, Vector2(-5000, 0), 300.0, 980.0), Vector2.ZERO)
