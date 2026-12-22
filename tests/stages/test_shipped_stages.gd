@@ -30,11 +30,12 @@ func test_enemies_stay_up_for_a_moment() -> void:
 	for stage_id in StageCatalog.stage_ids():
 		var stage := StageCatalog.load_stage(stage_id)
 		var root := Node2D.new()
-		add_child_autofree(root)
+		add_child(root)
 		var enemies := StageBuilder.build(stage, root, Config.combat, Config.enemies)
 		await wait_physics_frames(90)
 		for i in enemies.size():
 			assert_false(enemies[i].is_down, "%s: enemies[%d] fell before any shot" % [stage_id, i])
+		await _clear(root)
 
 
 func test_archers_can_reach_the_player() -> void:
@@ -45,7 +46,7 @@ func test_archers_can_reach_the_player() -> void:
 		if archers.is_empty():
 			continue
 		var root := Node2D.new()
-		add_child_autofree(root)
+		add_child(root)
 		StageBuilder.build(stage, root, Config.combat, Config.enemies)
 		var hurtbox := PlayerHurtbox.new(stage.bow)
 		root.add_child(hurtbox)
@@ -53,3 +54,10 @@ func test_archers_can_reach_the_player() -> void:
 		var cfg := Config.enemies
 		await wait_physics_frames(int((cfg.archer_first_shot_sec + cfg.archer_windup_sec + 2.0) * 60.0))
 		assert_signal_emitted(hurtbox, "struck", "%s: no archer shot reached the player" % stage_id)
+		await _clear(root)
+
+
+## Stages share one physics world here, so each must be gone before the next is built.
+func _clear(root: Node) -> void:
+	root.free()
+	await wait_physics_frames(2)
