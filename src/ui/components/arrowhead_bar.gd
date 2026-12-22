@@ -1,11 +1,11 @@
 class_name ArrowheadBar
 extends CanvasLayer
 ## The arrowhead selector: one ArrowheadSlot per carried arrowhead, in a
-## column on the left edge, where the left thumb rests (the right two-thirds
-## of the screen is for aiming). Hidden when only Blunt is carried.
+## compact row in the top-right corner, out of the way of the play area. A
+## draw can start anywhere else on screen. Hidden when only Blunt is carried.
 
-const MARGIN := Vector2(40, 40)
-const GAP := 16
+const MARGIN := Vector2(32, 24)
+const GAP := 10
 
 var quiver: Quiver
 var slots: Array[ArrowheadSlot] = []
@@ -14,17 +14,20 @@ var slots: Array[ArrowheadSlot] = []
 func _init(p_quiver: Quiver) -> void:
 	quiver = p_quiver
 	layer = 5
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", GAP)
-	column.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	column.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	column.position = Vector2(MARGIN.x, -MARGIN.y)
-	add_child(column)
+	var row := HBoxContainer.new()
+	row.name = "Row"
+	row.add_theme_constant_override("separation", GAP)
+	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE)
+	row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	row.offset_right = -MARGIN.x
+	row.offset_left = -MARGIN.x
+	row.offset_top = MARGIN.y
+	add_child(row)
 	for i in quiver.slots.size():
 		var slot := ArrowheadSlot.new(quiver.slots[i])
 		slot.name = "Slot_%s" % quiver.slots[i].id
 		slot.pressed.connect(quiver.select.bind(i))
-		column.add_child(slot)
+		row.add_child(slot)
 		slots.append(slot)
 	visible = slots.size() > 1
 	quiver.changed.connect(refresh)

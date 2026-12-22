@@ -209,6 +209,6 @@ func _draw_hud(size: Vector2) -> void:
 		draw_circle(c, 13.0, TEAL if i < player.health else Color(INK, 0.15))
 		draw_arc(c, 13.0, 0.0, TAU, 20, INK, 2.0)
 	var status := "%s   ·   knocked down %d / %d   ·   arrows %d" % [stage.name, _enemies_down, enemies.size(), _arrows_loosed]
-	draw_string(font, Vector2(size.x - 820, 52), status, HORIZONTAL_ALIGNMENT_RIGHT, 780, 26, INK)
+	draw_string(font, Vector2(0, 52), status, HORIZONTAL_ALIGNMENT_CENTER, size.x, 26, INK)  # top centre: the top right holds the arrowhead row
 	var hint := str(stage.meta.get("hint", "Drag back on the right side, release to loose"))
 	draw_string(font, Vector2(32, 112), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.6))
