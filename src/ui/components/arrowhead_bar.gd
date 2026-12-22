@@ -27,6 +27,7 @@ func _init(p_quiver: Quiver) -> void:
 		var slot := ArrowheadSlot.new(quiver.slots[i])
 		slot.name = "Slot_%s" % quiver.slots[i].id
 		slot.pressed.connect(quiver.select.bind(i))
+		slot.button_down.connect(Audio.play.bind(&"select", 1.0))
 		row.add_child(slot)
 		slots.append(slot)
 	visible = slots.size() > 1

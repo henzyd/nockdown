@@ -93,11 +93,13 @@ func _buttons() -> Control:
 	row.add_theme_constant_override("separation", 32)
 	var retry := UiStyle.button("Try again" if not result.cleared else "Replay", not result.cleared)
 	retry.name = "RetryButton"
+	retry.button_down.connect(Audio.ui_tap)
 	retry.pressed.connect(func() -> void: retry_requested.emit())
 	row.add_child(retry)
 	if result.cleared:
 		var next := UiStyle.button("Next stage", true)
 		next.name = "NextButton"
+		next.button_down.connect(Audio.ui_tap)
 		next.pressed.connect(func() -> void: next_requested.emit())
 		row.add_child(next)
 	return row
@@ -111,7 +113,12 @@ func _animate_in() -> void:
 	var tween := create_tween().set_ignore_time_scale(true)
 	tween.tween_property(_card, "modulate:a", 1.0, 0.18)
 	tween.parallel().tween_property(_card, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var pitch := 1.0
 	for icon in stars:
 		if icon.earned:
 			icon.scale = Vector2.ZERO
+			tween.tween_callback(Audio.play.bind(&"star", pitch))
 			tween.tween_property(icon, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			pitch += 0.12
+	if result.cleared:
+		tween.tween_callback(Audio.play.bind(&"applause"))
