@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "w01_s010",
+  "name": "The whole workshop",
+  "region": "workshop",
+  "fall_y": 1150,
+  "arrowheads": ["blunt", "broadhead"],
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1350, 600, 260, 24] },
+    { "kind": "shelf", "rect": [1650, 420, 220, 24] }
+  ],
+  "props": [
+    { "type": "crate", "pos": [1100, 935] },
+    { "type": "crate", "pos": [1100, 845] }
+  ],
+  "enemies": [
+    { "type": "archer", "pos": [1100, 744] },
+    { "type": "shield", "pos": [1480, 544] },
+    { "type": "runner", "pos": [1650, 924], "patrol": [1500, 1820] },
+    { "type": "archer", "pos": [1760, 364] }
+  ],
+  "trick": {
+    "type": "multi_knock",
+    "count": 2,
+    "text": "Knock two down with one arrow"
+  },
+  "meta": {
+    "hint": "Everything at once: archers first"
+  }
+}
