@@ -46,15 +46,20 @@ func test_archers_can_reach_the_player() -> void:
 		var archers := stage.enemies.filter(func(e: Dictionary) -> bool: return e.type == "archer")
 		if archers.is_empty():
 			continue
+		# Perfect aim: this checks that nothing blocks the path, not the dice.
+		var cfg := Config.enemies.duplicate() as EnemyConfig
+		cfg.archer_aim_error_rad = 0.0
 		var root := Node2D.new()
 		add_child(root)
-		StageBuilder.build(stage, root, Config.combat, Config.enemies)
+		StageBuilder.build(stage, root, Config.combat, cfg)
 		var hurtbox := PlayerHurtbox.new(stage.bow)
 		root.add_child(hurtbox)
-		watch_signals(hurtbox)
-		var cfg := Config.enemies
+		# A plain counter, not watch_signals: GUT's watcher hangs at teardown
+		# when the watched object was freed during the test (as _clear does).
+		var strikes := [0]
+		hurtbox.struck.connect(func(_arrow: Arrow) -> void: strikes[0] += 1)
 		await wait_physics_frames(int((cfg.archer_first_shot_sec + cfg.archer_windup_sec + 2.0) * 60.0))
-		assert_signal_emitted(hurtbox, "struck", "%s: no archer shot reached the player" % stage_id)
+		assert_gt(strikes[0], 0, "%s: no archer shot reached the player" % stage_id)
 		await _clear(root)
 
 

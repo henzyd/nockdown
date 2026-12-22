@@ -39,10 +39,12 @@ func test_defeat_shows_retry_only() -> void:
 	assert_not_null(panel.find_child("RetryButton", true, false))
 
 
-func test_next_stage_wraps_around() -> void:
+func test_next_level_continues_into_generated_levels() -> void:
 	var ids := StageCatalog.stage_ids()
-	var scene := await _play(ids[ids.size() - 1])
-	assert_eq(scene.next_stage_id(), ids[0])
+	var first := await _play(ids[0])
+	assert_eq(first.next_stage_id(), ids[1], "level 2 follows level 1")
+	var last := await _play(ids[ids.size() - 1])
+	assert_eq(last.next_stage_id(), LevelGenerator.id_for(ids.size() + 1), "after the hand-made levels the game never wraps: it generates")
 
 
 func test_arrowhead_bar_follows_the_stage_loadout() -> void:
