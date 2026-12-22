@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "heroes": [
+    { "id": "pip", "name": "Pip", "price": 0, "bonuses": {}, "look": "felt cap, brass feather", "blurb": "Where every archer starts." },
+    { "id": "rook", "name": "Rook", "price": 900, "bonuses": { "hearts": 1, "reduction": 0.03 }, "look": "domed knight's helm, teal plume", "blurb": "Stubborn. Takes a hit and keeps standing." },
+    { "id": "juniper", "name": "Juniper", "price": 1800, "bonuses": { "sight": 0.25, "focus": 0.10 }, "look": "wide-brim ranger hat, long feather", "blurb": "Sees the whole flight before it leaves the bow." },
+    { "id": "wing", "name": "Wing", "price": 3200, "bonuses": { "speed": 0.08, "focus": 0.15 }, "look": "leather flying cap and goggles", "blurb": "Quick draw, long breath." },
+    { "id": "anvil", "name": "Anvil", "price": 5500, "bonuses": { "bite": 0.10, "shove": 0.10 }, "look": "smith's cap and leather apron", "blurb": "Every arrow lands like a hammer." },
+    { "id": "bell", "name": "Bell", "price": 8500, "bonuses": { "focus": 0.20, "coin": 0.05 }, "look": "jester cap with bells", "blurb": "Time slows longer for the one who plays it cool." },
+    { "id": "marquis", "name": "Marquis", "price": 12500, "bonuses": { "coin": 0.12, "sight": 0.10 }, "look": "top hat and monocle", "blurb": "Always finds a coin where others find a crate." },
+    { "id": "starling", "name": "Starling", "price": 20000, "bonuses": { "bite": 0.05, "speed": 0.05, "hearts": 1, "reduction": 0.03 }, "look": "brass crown with a star", "blurb": "A little of everything, and the best of it." }
+  ]
+}

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="ProgressionConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/meta/progression_config.gd" id="1_prog"]
+
+[resource]
+script = ExtResource("1_prog")
+gear_tier_cap = 40
+price_base = 90.0
+price_growth = 1.19
+price_round = 5
+bow_bite_per_tier = 0.04
+bow_shove_per_tier = 0.012
+bow_speed_per_tier = 0.006
+bow_sight_per_tier = 0.03
+vest_hearts_per_tier = 0.17
+helmet_reduction_per_tier = 0.0133
+reduction_cap = 0.5
+quiver_prices = PackedInt32Array(800, 2400, 6000)
+quiver_power_per_tier = 0.03
+hero_coin_cap = 0.15
+power_base = 100.0
+offense_exponent = 0.6
+defense_exponent = 0.4
+sight_weight = 0.15
+focus_weight = 0.2
+counter_bonus = 0.06
+counter_cap = 3
+rating_easy = 1.25
+rating_fair = 1.0
+rating_hard = 0.8
+growth_tau = 70.0
+start_threat = 70.0
+hp_gain = 4.4
+mass_gain = 1.1
+damage_gain = 0.55
+cooldown_drop_sec = 1.9
+first_shot_drop_sec = 1.4
+aim_error_drop = 0.028
+shot_speed_gain = 0.3
+windup_drop_sec = 0.1
+windup_floor_sec = 0.5
+runner_speed_gain = 0.5
+late_start_level = 250
+late_hp_per_level = 0.001
+late_hp_cap = 0.9
+max_enemies = 8
+screen_cap_max = 5
+shooter_cap_max = 4
+elite_start_level = 20
+elite_every_levels = 40
+elite_cap = 4
+elite_hp = 1.5
+elite_mass = 1.2
+shot_stagger_sec = 0.8
+reward_base = 30.0
+reward_scale = 14.0
+reward_exponent = 0.85
+star_bonus = 0.2
+replay_fraction = 0.4
+levels_per_map = 10
+map_count = 60

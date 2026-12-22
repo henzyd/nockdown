@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "specials": [
+    { "id": "broadhead", "price": 0, "unlock_level": 1, "counters": ["archer"] },
+    { "id": "hook_line", "price": 0, "unlock_level": 1, "counters": ["runner", "high"] },
+    { "id": "splitter", "price": 0, "unlock_level": 1, "counters": ["stack"] },
+    { "id": "spring", "price": 500, "unlock_level": 5, "counters": ["high", "shield"] },
+    { "id": "tack", "price": 650, "unlock_level": 10, "counters": ["archer", "runner"] },
+    { "id": "mallet", "price": 800, "unlock_level": 15, "counters": ["shield", "stack"] },
+    { "id": "feather", "price": 1000, "unlock_level": 20, "counters": ["shield", "high"] },
+    { "id": "saw", "price": 1250, "unlock_level": 25, "counters": ["stack"] },
+    { "id": "drill", "price": 1500, "unlock_level": 30, "counters": ["iron", "shield"] },
+    { "id": "ink", "price": 1800, "unlock_level": 35, "counters": ["archer"] },
+    { "id": "balloon", "price": 2200, "unlock_level": 40, "counters": ["high"] },
+    { "id": "bolas", "price": 2600, "unlock_level": 45, "counters": ["runner"] },
+    { "id": "magnet", "price": 3200, "unlock_level": 50, "counters": ["shield", "iron"] },
+    { "id": "popper", "price": 3900, "unlock_level": 55, "counters": ["stack", "dummy"] },
+    { "id": "anchor", "price": 4800, "unlock_level": 60, "counters": ["stack", "high"] }
+  ]
+}
