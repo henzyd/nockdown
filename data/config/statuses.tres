@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatusConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/config/status_config.gd" id="1_status"]
+
+[resource]
+script = ExtResource("1_status")
+slowed_time_scale = 1.6
+slowed_walk = 0.5
+chipped_damage_taken = 1.5
+flinch_delay_sec = 1.0
+inked_shots = 2
+inked_error_rad = 0.35
+lifted_gravity_scale = -0.18
+lifted_max_rise = 90.0
+squashed_height = 0.7
+squashed_walk = 0.5
+squashed_windup_scale = 1.3
+tangled_topple_speed = 30.0
