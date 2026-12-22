@@ -46,7 +46,3 @@ __pycache__/
 
 # Reference-game research screenshots (large, third-party content)
 docs/replica-test/screenshots/
-
-# Python bytecode
-__pycache__/
-*.pyc
