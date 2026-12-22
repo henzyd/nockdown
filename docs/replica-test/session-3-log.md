@@ -1,0 +1,11 @@
+# Session 3 log
+- Calibration: aim preview (tutorial enemy) is WHITE dots in forest biome (tool only found green) -> patched aim.py find_dots (accept white, longest evenly spaced chain) and fit fallback player base (platform turns orange while aiming).
+- Pitfalls: zsh no word-splitting; adb eats stdin in while-read loops. Player died 3x during held-touch sampling (enemy shoots every few sec even while aiming; no slow-mo); each retry = 50 food + forced interstitial ad (closed via X after ~5s).
+- Calibration results: vx = 0.34*|dx| px/step exactly (uncapped), g=2.25 px/step^2, speed cap ~73 px/step at drag ~215 px. ~19 usable samples.
+- Validation: auto on tutorial enemy -> headshot kill first try. Replay of level 1 finished (3 stars, only 6 coins on replay).
+- Level 2: archers x3-4 + fast ground swordsman (walks in ~5s, one-shots player); died 6x. Won with frozen arrows on swordsman (freezes it) -> 3 stars 86% acc, 100 coins first clear.
+- Level 3 won first try (3 stars, 91%, ~97 coins). Helmeted archers appear (two at once).
+- Level 4 lost 5x: opens with a ground swordsman plus an archer; Replay-with-ad lets the match run behind the interstitial. Bought 15 freeze arrows total with earned coins (cheap, ~25 coins per 5).
+- Endless Classic: one run, score 5, Battle Summary (coins + tokens), declined rewarded bonus offer.
+- Exit via AppLovin test ad without X: force-stopped game, relaunched, back on main menu. No Play Store, no purchases, 0 opt-in ads.
+- Tool edits to aim.py: find_dots accepts white dots + picks longest evenly spaced chain; fit and auto fall back to fixed player base (360,908) when player blob missing. aim_model.json hand-written from fits (k 0.34, g 2.25, cap 215).

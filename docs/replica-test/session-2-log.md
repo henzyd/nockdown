@@ -1,0 +1,23 @@
+# Session 2 log
+
+- Main menu: hamburger opens 3 entries: Settings, Statistics, About us (s2_01).
+- Settings: sound, music, sign in, left hand, background pick (BG0), colour pick, "No Aiming" toggle, save/load game, internet-based ads (s2_02). Left untouched.
+- Statistics: stars, best score, headshots, headshot combo, apples, arrows, accuracy, kills, deaths, money earned (s2_03). Accuracy 31 percent, 11 kills, 4 deaths.
+- About us: studio logo, other games, rate, social link, version, terms, privacy (s2_04).
+- Mail: one welcome letter with 25 gems; Claim button turns grey "Claimed"; letters deleted after 10 days (s2_05, s2_06). Gems 0 -> 25.
+- Character button 1: hero class carousel (Archer owned, Thrower, Wizard locked by 30 stars or 100 gems), More info card, armor-toggle button shows plain silhouettes (s2_07 to s2_11).
+- Character button 2: equipment + inventory screen: 4 armour slots, bow slot, special-arrow slot, plain-arrow slot, stat line, 3 bag tabs (bag, locked extra bag 200 gems / 12000 coins, chests) (s2_12 to s2_14).
+- Character button 3: skill books screen, 3 empty skill slots + book bag (s2_15).
+- Ready chest: shows contents range, Collect puts the chest into the chest tab of the inventory and starts a ~30 min cooldown; tapped chest in inventory, Open, full-screen grey ruin scene, tap chest to burst; gave 138 coins; Claim x2 (video ad, skipped) or Close (s2_16 to s2_27). Notification prompt declined.
+- Crystals: store with Daily Reward, Elite Pack (real money), 4 chest tiers for gems, gem packs (real money). Claimed Daily Reward day 1 = 100 coins, 15-day calendar (s2_28 to s2_30).
+- VIP: subscription page, not purchased (s2_31). Pets: grid, detail card with bonus + tornado ability, price 4000 coins (s2_32, s2_33).
+- Star mode: locked "Endless Mode" popup, 30 stars or watch ad. Watched ONE rewarded ad (Pangle test video, ~20 s then skip arrow, end card with X); unlocked (s2_34, s2_35). A system 16 KB compat dialog appeared over the ad; dismissed with OK.
+- Endless menu: Classic (play), Boss Fight (300 stars), Hit the Target (locked tile), Battle Pass (s2_36 to s2_39). Battle pass: free and premium tracks, claimed free level-1 reward 500 coins (coins 449 -> 949), Quests need 60 stars (s2_40, s2_41).
+- 2 Players: setup screen with Hero/Bag per side, 1000 hp, 5 hearts each, arrow selector, Play (s2_42). Not played.
+- Level 1 attempts: lost 3 times (died at kill 3/4 to the high far enemy), won on attempt 4 after buying cheap gear (helmet, body shirt, second bow, all auto-priced from earned coins). Win screen: 3 stars, "Perfect", 100 percent accuracy, +92 coins (s2_57, s2_58). Map then unlocks level 2 with hand pointer (s2_59).
+- Gear bought with earned coins: starter helmet (about 180), starter shirt (about 240, +about 40 hp, shown on the character at once), second bow (about 540, damage 24 to 29, charged = two arrows). Bow had to be equipped from the bag (s2_44 to s2_51).
+- Level 2: arrow selector appears on the right (plain vs fire x5) with tutorial hand (s2_60, s2_61). Fire arrow shot overshot; lost most health to a quick pair of enemy hits; left via pause Exit (no refund). Level 2 not won.
+- Pause menu: Resume, Reload, Exit, plus background/colour/music/sound toggles top-right and a banner ad at the bottom (s2_56).
+- World map: Green Fields (open), Orcs Woods, Lava Lands, Silent Valley, Mystic Island locked with silhouette of a boss-like enemy; Change World button leads to a second world with three "Coming soon" islands (s2_52 to s2_54).
+- Settings "No Aiming" toggle flipped to "Aiming Tip" (s2_55); the green arc still only appears in the tutorial enemy, so it's tutorial-only.
+- Ads: forced interstitials after leaving 2 Players, after leaving the shop, and after pressing home from the map (3 total, 2 Pangle test + 1 AppLovin MAX test). Opt-in rewarded: 1 (Endless unlock). Play Store escapes: 2 (the MAX test ad has no visible X; a "Google Play" pill top-left is the CTA; after the store opened I pressed back, force-stopped the store and relaunched, and the game returned to the ad with a working X top right).
