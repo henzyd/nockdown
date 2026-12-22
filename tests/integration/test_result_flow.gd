@@ -52,3 +52,21 @@ func test_arrowhead_bar_follows_the_stage_loadout() -> void:
 	assert_true(with_special.arrowhead_bar.visible)
 	assert_eq(with_special.quiver.slots.size(), 2)
 	assert_not_null(with_special.arrowhead_bar.find_child("Slot_broadhead", true, false))
+
+
+func test_a_draw_can_start_next_to_the_archer() -> void:
+	# Regression: touches in the left third used to be ignored.
+	var scene := await _play("w01_s002")
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	press.position = scene.stage.bow + Vector2(-60, 20)
+	scene._unhandled_input(press)
+	assert_true(scene._drawing, "pressing beside the archer starts a draw")
+	var drag := InputEventScreenDrag.new()
+	drag.position = press.position + Vector2(-400, 120)
+	scene._unhandled_input(drag)
+	var release := InputEventScreenTouch.new()
+	release.pressed = false
+	release.position = drag.position
+	scene._unhandled_input(release)
+	assert_eq(scene._arrows_loosed, 1, "and releasing looses an arrow")

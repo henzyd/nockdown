@@ -107,10 +107,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if touch.pressed:
 			if outcome != Outcome.PLAYING:
 				return
-			if touch.position.x > get_viewport_rect().size.x / 3.0:
-				_drawing = true
-				_drag_start = touch.position
-				_drag_now = touch.position
+			# Anywhere on screen starts a draw; on-screen buttons (arrowhead
+			# selector, result panel) take their own touches first.
+			_drawing = true
+			_drag_start = touch.position
+			_drag_now = touch.position
 		elif _drawing:
 			_drawing = false
 			_loose(_drag_now - _drag_start)
