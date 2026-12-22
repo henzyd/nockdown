@@ -1,0 +1,1 @@
+{"k": 0.34, "g": 2.25, "launch_offset_from_player_base": [18, -142], "dot_step_offset": 0, "max_drag_calibrated": 215, "worst_rel_velocity_error": 0.03, "rows": 19, "note": "speed capped ~73 px/step at drag~215px; hand-fitted from uncapped rows"}
