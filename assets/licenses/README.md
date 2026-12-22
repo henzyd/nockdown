@@ -1,5 +1,5 @@
 # Licence copies
 
-One file per third-party pack, copied from the pack itself (see assets/CREDITS.md).
-OpenGameArt CC0 packs without their own licence file are covered by CC0 1.0:
-https://creativecommons.org/publicdomain/zero/1.0/
+One file per CC-BY or OFL pack used in the game, copied from the shared library
+(`../assets`, see its README.md) when the files are copied in. List the pack in
+assets/CREDITS.md too. CC0 packs need no licence file: https://creativecommons.org/publicdomain/zero/1.0/
