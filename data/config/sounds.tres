@@ -47,6 +47,22 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_ui_audio/click3.ogg" id="45_s"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_ui_audio/switch2.ogg" id="46_s"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/happy_clappy_loop.ogg" id="47_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_interface_sounds/pluck_001.ogg" id="48_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kenney_interface_sounds/pluck_002.ogg" id="49_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/arrow-feathers-01.ogg" id="50_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/handcuffs-metal-lock-01.ogg" id="51_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/handcuffs-metal-lock-02.ogg" id="52_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/handsaw-sawing-wood-01.ogg" id="53_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/metal-hammer-hit-01.ogg" id="54_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/metal-hammer-hit-02.ogg" id="55_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/cloth-pouch-shake-01.ogg" id="56_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/cloth-pouch-shake-02.ogg" id="57_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/compressed-air-spray-01.ogg" id="58_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/bottle-clay-uncork-01.ogg" id="59_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/knife-sheathe-01.ogg" id="60_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/mud-steps-01.ogg" id="61_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/mud-steps-02.ogg" id="62_s"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tinysized_sfx/bottle-glass-uncork-01.ogg" id="63_s"]
 [ext_resource type="Script" path="res://src/audio/sound_bank.gd" id="48_bank"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_draw"]
@@ -140,9 +156,86 @@ stream_0/stream = ExtResource("43_s")
 stream_1/stream = ExtResource("44_s")
 stream_2/stream = ExtResource("45_s")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_spring_boing"]
+random_pitch = 1.1
+streams_count = 2
+stream_0/stream = ExtResource("48_s")
+stream_1/stream = ExtResource("49_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_splitter_burst"]
+playback_mode = 1
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("50_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hook_bite"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("51_s")
+stream_1/stream = ExtResource("52_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_saw_cut"]
+playback_mode = 1
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("53_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_magnet_clang"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("54_s")
+stream_1/stream = ExtResource("55_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bolas_wrap"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("56_s")
+stream_1/stream = ExtResource("57_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_balloon_tie"]
+playback_mode = 1
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("58_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_balloon_pop"]
+playback_mode = 1
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("59_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tack_pin"]
+playback_mode = 1
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("60_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ink_splat"]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("61_s")
+stream_1/stream = ExtResource("62_s")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_popper_pop"]
+playback_mode = 1
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("63_s")
+
 [resource]
 script = ExtResource("48_bank")
 cues = Dictionary[StringName, AudioStream]({
+&"spring_boing": SubResource("AudioStreamRandomizer_spring_boing"),
+&"splitter_burst": SubResource("AudioStreamRandomizer_splitter_burst"),
+&"hook_bite": SubResource("AudioStreamRandomizer_hook_bite"),
+&"saw_cut": SubResource("AudioStreamRandomizer_saw_cut"),
+&"magnet_clang": SubResource("AudioStreamRandomizer_magnet_clang"),
+&"bolas_wrap": SubResource("AudioStreamRandomizer_bolas_wrap"),
+&"balloon_tie": SubResource("AudioStreamRandomizer_balloon_tie"),
+&"balloon_pop": SubResource("AudioStreamRandomizer_balloon_pop"),
+&"tack_pin": SubResource("AudioStreamRandomizer_tack_pin"),
+&"ink_splat": SubResource("AudioStreamRandomizer_ink_splat"),
+&"popper_pop": SubResource("AudioStreamRandomizer_popper_pop"),
 &"draw": SubResource("AudioStreamRandomizer_draw"),
 &"loose": SubResource("AudioStreamRandomizer_loose"),
 &"enemy_loose": SubResource("AudioStreamRandomizer_enemy_loose"),
@@ -163,6 +256,17 @@ cues = Dictionary[StringName, AudioStream]({
 &"music_workshop": ExtResource("47_s")
 })
 volume_db = Dictionary[StringName, float]({
+&"spring_boing": -2.0,
+&"splitter_burst": -2.0,
+&"hook_bite": -3.0,
+&"saw_cut": -2.0,
+&"magnet_clang": -3.0,
+&"bolas_wrap": -2.0,
+&"balloon_tie": -4.0,
+&"balloon_pop": -2.0,
+&"tack_pin": -2.0,
+&"ink_splat": -2.0,
+&"popper_pop": 0.0,
 &"draw": -4.0,
 &"loose": -2.0,
 &"enemy_loose": -4.0,
