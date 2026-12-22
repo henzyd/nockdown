@@ -10,6 +10,9 @@ var cleared := false
 var hits_taken := 0
 var trick_done := false
 var arrows := 0
+## 1-based level number (0 when unknown) and the coins the attempt paid.
+var level := 0
+var coins := 0
 
 
 func _init(p_stage_id: String, p_cleared: bool, p_hits_taken: int, p_trick_done: bool, p_arrows: int) -> void:

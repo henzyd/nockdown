@@ -11,6 +11,26 @@ signal changed
 
 ## stage_id -> { "stars": [clear, no_hits, trick], "attempts": int, "best_arrows": int }
 var stages: Dictionary = {}
+## Highest level cleared (levels are 1-based; 0 means none yet).
+var highest_level := 0
+## Coins, gear, heroes and special arrows (docs/PROGRESSION.md).
+var build: PlayerBuild
+
+
+func _init() -> void:
+	_set_build(PlayerBuild.new())
+
+
+## The level the player can play next (the store unlocks specials by this).
+func reached_level() -> int:
+	return highest_level + 1
+
+
+func _set_build(new_build: PlayerBuild) -> void:
+	if build != null and build.changed.is_connected(changed.emit):
+		build.changed.disconnect(changed.emit)
+	build = new_build
+	build.changed.connect(changed.emit)
 
 
 ## Records an attempt. Returns, per Star, whether this attempt earned it for
@@ -27,6 +47,8 @@ func record(result: StageResult) -> Array[bool]:
 			entry.stars[i] = true
 	if result.cleared and (int(entry.best_arrows) == 0 or result.arrows < int(entry.best_arrows)):
 		entry.best_arrows = result.arrows
+	if result.cleared:
+		highest_level = maxi(highest_level, result.level)
 	changed.emit()
 	return first
 
@@ -51,12 +73,16 @@ func star_total() -> int:
 
 
 func to_dict() -> Dictionary:
-	return {"stages": stages.duplicate(true)}
+	return {"stages": stages.duplicate(true), "highest_level": highest_level, "build": build.to_dict()}
 
 
 ## Builds progress from saved data, skipping anything malformed.
 static func from_dict(data: Dictionary) -> PlayerProgress:
 	var progress := PlayerProgress.new()
+	progress.highest_level = maxi(0, int(data.get("highest_level", 0)))
+	var raw_build: Variant = data.get("build", {})
+	if raw_build is Dictionary:
+		progress._set_build(PlayerBuild.from_dict(raw_build))
 	var raw: Variant = data.get("stages", {})
 	if not raw is Dictionary:
 		return progress
