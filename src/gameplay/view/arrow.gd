@@ -2,7 +2,7 @@ class_name Arrow
 extends RigidBody2D
 ## A loosed arrow, the player's or an enemy's. Real physics body, so a hit
 ## shoves what it touches; it deals damage once, on its first hit.
-# PLACEHOLDER: one arrowhead type (Blunt) and flat-shape art (docs/ROADMAP.md M1).
+# PLACEHOLDER: flat-shape art (docs/ROADMAP.md M1).
 
 const SHAFT := Color("#6B4226")
 const HEAD := Color("#1E2230")
@@ -12,6 +12,11 @@ const LIFETIME_SEC := 5.0
 const TIP_OFFSET := 35.0
 
 var from_enemy := false
+## Damage multiplier from the arrowhead (Blunt 1).
+var bite := 1.0
+## Arrowhead id, for trick shots that name one.
+var arrowhead_id: StringName = &"blunt"
+var head_color := HEAD
 ## Set once the arrow has dealt its damage (or been blocked).
 var spent := false
 ## Velocity before this physics step, i.e. at the moment of impact.
@@ -34,6 +39,15 @@ func _init(p_mass := 1.5, p_gravity_scale := 1.0, p_from_enemy := false) -> void
 	var col := CollisionShape2D.new()
 	col.shape = shape
 	add_child(col)
+
+
+## Applies an arrowhead: its weight (shove) and bite (damage).
+func set_arrowhead(spec: ArrowheadSpec) -> void:
+	mass *= spec.mass_multiplier
+	bite = spec.bite_multiplier
+	arrowhead_id = spec.id
+	head_color = spec.head_color
+	queue_redraw()
 
 
 func tip_position() -> Vector2:
@@ -59,6 +73,6 @@ func _on_body_entered(body: Node) -> void:
 
 func _draw() -> void:
 	draw_line(Vector2(-35, 0), Vector2(28, 0), SHAFT, 5.0)
-	draw_colored_polygon(PackedVector2Array([Vector2(26, -8), Vector2(40, 0), Vector2(26, 8)]), HEAD)
+	draw_colored_polygon(PackedVector2Array([Vector2(26, -8), Vector2(40, 0), Vector2(26, 8)]), head_color)
 	var fletch := ENEMY_FLETCH if from_enemy else FLETCH
 	draw_colored_polygon(PackedVector2Array([Vector2(-36, -8), Vector2(-24, 0), Vector2(-36, 8)]), fletch)

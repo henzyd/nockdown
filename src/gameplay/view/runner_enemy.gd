@@ -16,7 +16,7 @@ func _init(p_fall_y: float, p_config: EnemyConfig, p_patrol_min_x: float, p_patr
 	super(p_fall_y, p_config.runner_health, p_config)
 	patrol = RunnerPatrol.new(p_patrol_min_x, p_patrol_max_x)
 	mass = 0.8
-	hit_taken.connect(func(_e: PegEnemy, _z: HitZones.Zone, _d: float) -> void: _stagger = STAGGER_SEC)
+	hit_taken.connect(func(_e: PegEnemy, _z: HitZones.Zone, _d: float, _a: StringName) -> void: _stagger = STAGGER_SEC)
 
 
 func _physics_process(delta: float) -> void:

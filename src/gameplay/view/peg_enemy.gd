@@ -7,7 +7,7 @@ extends RigidBody2D
 # PLACEHOLDER: drawn as flat shapes until the peg-figure art lands (docs/ROADMAP.md M1).
 
 signal knocked_down(enemy: PegEnemy)
-signal hit_taken(enemy: PegEnemy, zone: HitZones.Zone, damage: float)
+signal hit_taken(enemy: PegEnemy, zone: HitZones.Zone, damage: float, arrowhead_id: StringName)
 
 const BODY := Color("#C8401F")
 const BODY_EDGE := Color("#7A2410")
@@ -89,11 +89,11 @@ func _on_body_entered(body: Node) -> void:
 		return
 	arrow.spent = true
 	var zone := HitZones.zone_for(to_local(arrow.tip_position()), has_shield)
-	var damage := health.hit(zone, arrow.last_velocity.length(), config)
+	var damage := health.hit(zone, arrow.last_velocity.length(), config, arrow.bite)
 	if zone == HitZones.Zone.CHEST:
 		apply_central_impulse(arrow.last_velocity * arrow.mass * config.chest_shove_bonus)
 	_flash = 0.15
-	hit_taken.emit(self, zone, damage)
+	hit_taken.emit(self, zone, damage, arrow.arrowhead_id)
 	if health.is_defeated():
 		_go_down()
 
