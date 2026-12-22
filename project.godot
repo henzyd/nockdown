@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 
 Config="*res://src/autoload/config.gd"
 SaveService="*res://src/autoload/save_service.gd"
+Audio="*res://src/autoload/audio.gd"
 
 [display]
 
