@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "w01_s005",
+  "name": "Sharp end",
+  "region": "workshop",
+  "fall_y": 1150,
+  "arrowheads": ["blunt", "broadhead"],
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1200, 560, 560, 24] }
+  ],
+  "props": [
+    { "type": "iron_crate", "pos": [1300, 515] }
+  ],
+  "enemies": [
+    { "type": "archer", "pos": [1560, 504] },
+    { "type": "dummy", "pos": [1000, 924] }
+  ],
+  "trick": {
+    "type": "zone_hit",
+    "zone": "head",
+    "enemy": "archer",
+    "arrowhead": "broadhead",
+    "text": "Drop the archer with a Broadhead to the head"
+  },
+  "meta": {
+    "hint": "Broadheads bite harder but shove less"
+  }
+}
