@@ -18,8 +18,13 @@
     { "type": "shield", "pos": [1250, 744] },
     { "type": "dummy", "pos": [1720, 924] }
   ],
+  "trick": {
+    "type": "zone_hit",
+    "zone": "head",
+    "enemy": "shield",
+    "text": "Lob an arrow onto the shield bearer's head"
+  },
   "meta": {
-    "hint": "Shields block damage, not a shove",
-    "trick": "Lob an arrow onto the shield bearer's head"
+    "hint": "Shields block damage, not a shove"
   }
 }

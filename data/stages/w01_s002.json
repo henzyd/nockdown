@@ -18,8 +18,11 @@
     { "type": "archer", "pos": [1150, 744] },
     { "type": "dummy", "pos": [1620, 544] }
   ],
+  "trick": {
+    "type": "windup_hit",
+    "text": "Hit the archer mid wind-up"
+  },
   "meta": {
-    "hint": "Watch for the glint, then shoot first",
-    "trick": "Knock the archer down mid wind-up"
+    "hint": "Watch for the glint, then shoot first"
   }
 }

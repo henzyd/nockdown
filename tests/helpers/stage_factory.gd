@@ -23,6 +23,7 @@ static func valid_dict() -> Dictionary:
 			{"type": "dummy", "pos": [1180, 834]},
 			{"type": "dummy", "pos": [1600, 922]},
 		],
+		"trick": {"type": "arrows_at_most", "count": 3, "text": "Three arrows"},
 		"meta": {"hint": "A test"},
 	}
 

@@ -17,8 +17,13 @@
     { "type": "runner", "pos": [1400, 584], "patrol": [1180, 1620] },
     { "type": "dummy", "pos": [1800, 834] }
   ],
+  "trick": {
+    "type": "zone_hit",
+    "zone": "legs",
+    "enemy": "runner",
+    "text": "Trip the runner with a leg shot"
+  },
   "meta": {
-    "hint": "Aim where the runner will be",
-    "trick": "Trip the runner with a leg shot"
+    "hint": "Aim where the runner will be"
   }
 }

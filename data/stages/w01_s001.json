@@ -20,8 +20,12 @@
     { "type": "dummy", "pos": [1640, 582] },
     { "type": "dummy", "pos": [1520, 922] }
   ],
+  "trick": {
+    "type": "arrows_at_most",
+    "count": 4,
+    "text": "Clear with four arrows or fewer"
+  },
   "meta": {
-    "hint": "Shove them off their perch",
-    "trick": "Topple the crate tower with one arrow"
+    "hint": "Shove them off their perch"
   }
 }

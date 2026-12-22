@@ -29,6 +29,7 @@ static func validate(stage: StageData) -> PackedStringArray:
 	_check_statics(stage, errors)
 	_check_props(stage, errors)
 	_check_enemies(stage, errors)
+	_check_trick(stage, errors)
 	if errors.is_empty():
 		_check_overlaps(stage, errors)
 	return errors
@@ -91,6 +92,27 @@ static func _check_patrol(stage: StageData, enemy: Dictionary, field: String, er
 static func _check_on_screen(stage: StageData, pos: Vector2, field: String, errors: PackedStringArray) -> void:
 	if not SCREEN.has_point(pos) or pos.y >= stage.fall_y:
 		errors.append("%s.pos: %s must be on screen and above fall_y" % [field, pos])
+
+
+## The trick must be a known type the stage can actually produce.
+static func _check_trick(stage: StageData, errors: PackedStringArray) -> void:
+	if stage.trick.is_empty():
+		return  # already reported by the parser
+	var trick_errors := TrickTracker.check(stage.trick)
+	errors.append_array(trick_errors)
+	if not trick_errors.is_empty():
+		return
+	var types := stage.enemies.map(func(e: Dictionary) -> String: return e.type)
+	match str(stage.trick.type):
+		"windup_hit":
+			if not types.has("archer"):
+				errors.append("trick: windup_hit needs an archer in the stage")
+		"zone_hit":
+			if stage.trick.has("enemy") and not types.has(str(stage.trick.enemy)):
+				errors.append("trick.enemy: no '%s' in the stage" % stage.trick.enemy)
+		"multi_knock":
+			if int(stage.trick.count) > stage.enemies.size():
+				errors.append("trick.count: more than the stage's enemies")
 
 
 ## Bodies may touch but not overlap surfaces or each other, or physics

@@ -68,3 +68,26 @@ func test_touching_is_allowed() -> void:
 	var crate := StageValidator.body_rect(stage.props[0])
 	assert_eq(crate.end.y, 980.0)
 	assert_eq(StageValidator.validate(stage).size(), 0)
+
+
+func test_trick_must_be_known() -> void:
+	var data := StageFactory.valid_dict()
+	data.trick = {"type": "backflip", "text": "x"}
+	assert_string_contains(_errors_for(data), "unknown trick")
+
+
+func test_trick_must_fit_the_stage() -> void:
+	var data := StageFactory.valid_dict()
+	data.trick = {"type": "windup_hit", "text": "x"}
+	assert_string_contains(_errors_for(data), "needs an archer")
+	data.trick = {"type": "zone_hit", "zone": "legs", "enemy": "runner", "text": "x"}
+	assert_string_contains(_errors_for(data), "no 'runner'")
+	data.trick = {"type": "multi_knock", "count": 3, "text": "x"}
+	assert_string_contains(_errors_for(data), "more than the stage's enemies")
+
+
+func test_trick_is_required() -> void:
+	var data := StageFactory.valid_dict()
+	data.erase("trick")
+	assert_string_contains(_errors_for(data), "trick: expected an object")
+

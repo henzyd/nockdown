@@ -28,7 +28,9 @@ var statics: Array[Dictionary] = []
 var props: Array[Dictionary] = []
 ## { "type": String, "pos": Vector2 (centre), "patrol": Vector2 (min_x, max_x; runners only) }
 var enemies: Array[Dictionary] = []
-## Free-form: "hint" (one short line), "trick" (the trick-shot star's description).
+## The trick-shot star: { "type": ..., "text": ..., ... } (see TrickTracker).
+var trick: Dictionary = {}
+## Free-form: "hint" (one short line shown in the HUD).
 var meta: Dictionary = {}
 var parse_errors: PackedStringArray = PackedStringArray()
 
@@ -69,6 +71,11 @@ func _parse(data: Dictionary) -> void:
 		_parse_prop(item.value, item.field)
 	for item in _array(data.get("enemies"), "enemies"):
 		_parse_enemy(item.value, item.field)
+	var raw_trick: Variant = data.get("trick")
+	if raw_trick is Dictionary:
+		trick = raw_trick
+	else:
+		parse_errors.append("trick: expected an object")
 	var raw_meta: Variant = data.get("meta", {})
 	meta = raw_meta if raw_meta is Dictionary else {}
 
