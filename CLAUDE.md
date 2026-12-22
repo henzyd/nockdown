@@ -14,7 +14,8 @@ This file is the standing brief for anyone (human or AI) working on the project.
 | [docs/GDD.md](docs/GDD.md) | Game design in text: rules, controls, enemies, props, gear, economy |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Godot architecture, folder layout, autoloads, the shot end to end |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones with acceptance criteria |
-| [docs/assets/asset-candidates.md](docs/assets/asset-candidates.md) | Licence-checked shortlist of public assets (nothing downloaded until approved) |
+| [docs/assets/asset-candidates.md](docs/assets/asset-candidates.md) | Licence-checked shortlist of public assets |
+| `../assets/` (shared library) | Downloaded, virus-scanned packs shared by all the games, grouped by source; see its README.md and MANIFEST.md |
 | [docs/replica-test/](docs/replica-test/) | Genre research notes from playing the reference game, plus `tools/aim.py` |
 
 If the code and these docs disagree, flag it. Do not silently pick one.
@@ -41,7 +42,7 @@ and the **wooden toy-theatre** world.
 | Language | GDScript, statically typed | `class_name`, typed vars and arrays |
 | Tests | **GUT** addon (`addons/gut`, MIT) | Run headless: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gexit` |
 | Physics | Godot Physics 2D | Arrows, crates and enemies are `RigidBody2D` |
-| Assets | CC0 first; CC-BY and OFL allowed with credits in `assets/CREDITS.md` and licences in `assets/licenses/` | See docs/assets/asset-candidates.md |
+| Assets | CC0 first; CC-BY and OFL allowed with credits in `assets/CREDITS.md` and licences in `assets/licenses/` | Copy what the game uses from the shared library `../assets`; new downloads are scanned in quarantine first |
 | VCS | Git + Git LFS | `.gitattributes` routes images, audio and fonts to LFS |
 
 ## Engineering rules

@@ -29,6 +29,7 @@ nockdown/
 ├── addons/gut/                   unit testing
 ├── assets/                       ← binaries, tracked by LFS
 │   ├── sprites/ textures/particles/ ui/icons/ audio/{sfx,music}/ fonts/
+│   │                             copied in from the shared library ../assets as needed
 │   ├── licenses/                 a copy of every third-party licence
 │   ├── source/{vendor,previews}/ raw downloads (vendor/ is git-ignored)
 │   └── CREDITS.md

@@ -124,8 +124,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
   Scenes only simulate physics, render and animate.
 - Tunables are data in `data/config/*.tres`, not numbers in scripts.
 - Run the GUT suite before committing changes to `src/gameplay/`.
-- Third-party assets must be credited in `assets/CREDITS.md` with their licence in
-  `assets/licenses/`.
+- Third-party assets come from the shared library `../assets` (scanned, licence-checked,
+  grouped by source). Copy only what the game uses, credit it in `assets/CREDITS.md`, and put
+  CC-BY or OFL licence texts in `assets/licenses/`.
 
 ---
 
