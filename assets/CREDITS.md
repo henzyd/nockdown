@@ -33,6 +33,7 @@ came from.
 | `assets/audio/sfx/kenney_ui_audio/` (4 files) | UI Audio | Kenney | `kenney/ui-audio/` | [kenney.nl/assets/ui-audio](https://kenney.nl/assets/ui-audio) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/music/kenney_music_jingles/` (2 files) | Music Jingles (Pizzicato) | Kenney | `kenney/music-jingles/` | [kenney.nl/assets/music-jingles](https://kenney.nl/assets/music-jingles) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/sfx/oga/well_done.ogg` | "Well done" | qubodup | `opengameart/well-done_qubodup/` | [opengameart.org/content/well-done](https://opengameart.org/content/well-done) | CC0 on the page; credited in case the older CC-BY 3.0 label applies | 2026-12-22 |
+| `assets/audio/music/happy_clappy_loop.ogg` | Happy Clappy Loop | OwlishMedia | `opengameart/happy-clappy-loop_owlishmedia/` | [opengameart.org/content/happy-clappy-loop](https://opengameart.org/content/happy-clappy-loop) | CC0 1.0 | 2026-12-22 |
 
 ## Sprites, textures and UI
 
