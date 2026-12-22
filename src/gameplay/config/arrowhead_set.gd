@@ -1,9 +1,9 @@
 class_name ArrowheadSet
 extends Resource
 ## Every arrowhead in the game, and the default loadout (docs/GDD.md §3.4:
-## Blunt is always carried; up to two specials ride with it).
+## Blunt is always carried; up to three specials ride with it).
 
-const MAX_SPECIALS := 2
+const MAX_SPECIALS := 3
 
 @export var arrowheads: Array[ArrowheadSpec] = []
 ## Ids carried when a stage file doesn't list its own. Blunt comes first.
