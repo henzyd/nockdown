@@ -94,6 +94,53 @@ static func twinkle(parent: Node, at: Vector2) -> CPUParticles2D:
 	return p
 
 
+## A soft feather puff where a Splitter splits.
+static func puff(parent: Node, at: Vector2, color: Color) -> CPUParticles2D:
+	var p := _burst(parent, at, 8, 0.4, SMOKE)
+	p.spread = 180.0
+	p.initial_velocity_min = 40.0
+	p.initial_velocity_max = 120.0
+	p.gravity = Vector2.ZERO
+	p.scale_amount_min = 0.12
+	p.scale_amount_max = 0.22
+	p.color_ramp = _fade(Color(color, 0.7))
+	return p
+
+
+## Ink splashing across a face.
+static func ink(parent: Node, at: Vector2) -> CPUParticles2D:
+	var p := _burst(parent, at, 10, 0.5, DIRT)
+	p.spread = 180.0
+	p.initial_velocity_min = 30.0
+	p.initial_velocity_max = 110.0
+	p.gravity = Vector2(0, 500)
+	p.scale_amount_min = 0.08
+	p.scale_amount_max = 0.16
+	p.color_ramp = _fade(Color("#2B3A67"))
+	return p
+
+
+## Popper: a ring of confetti out to `radius`.
+static func confetti(parent: Node, at: Vector2, radius: float) -> CPUParticles2D:
+	var p := _burst(parent, at, 18, 0.7, _splinter_texture())
+	p.spread = 180.0
+	p.initial_velocity_min = radius * 1.6
+	p.initial_velocity_max = radius * 2.2
+	p.gravity = Vector2(0, 600)
+	p.damping_min = 200.0
+	p.damping_max = 260.0
+	p.angle_max = 360.0
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 0.8
+	var colors := Gradient.new()
+	colors.set_color(0, RED)
+	colors.add_point(0.33, Color("#17706E"))
+	colors.add_point(0.66, BRASS)
+	colors.set_color(colors.get_point_count() - 1, Color("#2B3A67"))
+	p.color_initial_ramp = colors
+	return p
+
+
 static func _burst(parent: Node, at: Vector2, amount: int, lifetime: float, texture: Texture2D) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
 	p.one_shot = true
