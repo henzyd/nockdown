@@ -1,0 +1,111 @@
+# Nockdown — Game Design Document (v0.1)
+
+Text companion to the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a).
+The canvas is the source of truth for look and layout; this file is the source of
+truth for rules and numbers. Tunables live in `data/config/`.
+
+## 1. Pitch and pillars
+
+Pull, loose, topple. A 2D physics archery game where every arrow pushes back.
+Landscape phone, one finger, stages of 45 to 90 seconds.
+
+1. **Every arrow moves the world.** Knockback, not just damage.
+2. **Calm aim, tense world.** Drawing the bow slows time while focus lasts.
+3. **Bite-sized stages.** 3 to 5 targets, instant free retry.
+4. **Fair to the player.** No entry fees, no ads after a loss, no paywall on progress.
+
+## 2. Core loop
+
+Pick a stage → draw (time slows) → loose → topple → earn stars, coins, parts →
+build in the Workshop → harder stages and new regions.
+
+## 3. Combat
+
+### 3.1 The shot (`ShotModel`, `FocusMeter`, `combat.tres`)
+
+- Drag back anywhere on the right two-thirds of the screen. Direction sets angle,
+  length sets power; release looses. Left-hand mode mirrors it.
+- Power rises smoothly up to a drag of 40% of viewport width (`full_power_drag_ratio`),
+  with a curve (`power_exponent`) that keeps soft shots useful.
+- Aim preview shows only the first 25% of the flight (`preview_fraction`). The bow's
+  Sight stat lengthens it.
+- Focus draw: while drawing, world time runs at 0.3× (`focus_time_scale`) for up to
+  3 s of real time; refills 1 s after release at 1 s per s.
+- Clash: an arrow that meets an incoming arrow or bomb knocks it out of the air.
+
+### 3.2 Knockdown
+
+- Arrows have Weight (shove) and Bite (damage); enemies have Footing and health.
+- Head = most damage, chest = most shove, legs = trip (2 s stun).
+- Out of the stage (falls off, into water, off the table) = out, whatever its health.
+  Toppled and staying down = out (greybox rule: tilted past 1.1 rad for 0.6 s).
+- The player never falls; enemy shots wind up visibly (glint, then 0.6 s).
+
+### 3.3 Props and stacks
+
+Stacks are real physics: knock an enemy off its blocks and they wobble; shoot the
+base and everything above falls. Falling props hurt enemies, never the player.
+
+| Prop | When shoved | Breaks after |
+|---|---|---|
+| Wooden crate | Topples | 3 arrow hits (`crate_hits_to_break`) |
+| Iron-bound crate | Topples | Never |
+| Stone block | Barely moves | Never |
+| Plank | See-saws | 2 hits |
+| Rope | Swings | 1 hit (cut) |
+| Paper lantern | Swings | 1 hit, then falls |
+| Barrel | Rolls | 3 hits; powder barrels burst (area shove) |
+
+### 3.4 Arrowheads
+
+Blunt (unlimited, big shove) plus five specials with a few uses that **refill every
+stage**: Broadhead (damage), Hook-line (yank), Splitter (three-way), Tack (pin for 4 s),
+Spring (one bounce). Two arrowhead slots per stage.
+
+### 3.5 Enemies (launch)
+
+Peg archer · Shield bearer · Lobber · Runner · Balloon rider · Stilt walker ·
+Boss: tower captain (dismantle its tower). One new threat per stage, taught alone
+first; never two new threats together.
+
+### 3.6 Stages and stars
+
+3 to 5 enemies over 1 or 2 waves. Stars: clear · no hits taken · the stage's trick
+shot. A new mechanic every 5 stages; boss at stage 20 of each region.
+
+## 4. Gear
+
+Five slots, all visible on the figure: bow, 2 arrowheads, helmet, vest, charm.
+
+| Slot | Changes | Earn | Coins | Tickets (paid) |
+|---|---|---|---|---|
+| Bow | Draw, Sight, Steady | Boss frames; crafted rares | Shop frames, upgrades | Looks only |
+| Arrowheads | Uses per stage | One type per region | More uses | Trails only |
+| Helmet | Less head damage | Star milestones | 3 tiers/region | Looks only |
+| Vest | More health | Gauntlet milestones | 3 tiers/region | Looks only |
+| Charm | One perk | Daily streaks | — | — |
+
+## 5. Economy and monetisation
+
+- **Coins** (play only) → upgrades. First upgrade affordable after two stages.
+- **Parts** (play only) → crafting.
+- **Tickets** (earned slowly, or bought) → cosmetics, extra daily tries, one Gauntlet
+  continue per run. Never stats.
+- Rewarded ads only, opt-in, at most 5 a day, never on the defeat screen.
+- Supporter pack (one-time): rewarded bonuses without ads plus a cosmetic set.
+- Theatre season (6 weeks): free and paid tracks, cosmetics and tickets only.
+- Cloud save from day one.
+
+## 6. Modes
+
+Campaign (20 stages per region) · Gauntlet (endless) · Daily trick shot · Duel (two
+players, one phone). Online versus: not at launch.
+
+## 7. Look
+
+Tabletop toy theatre: turned-wood peg figures, painted card backdrops, red curtains,
+brass hardware. Palette: paper #F3ECDF, ink #1E2230, maple #C98A4B, walnut #6B4226,
+curtain red #C8401F (enemies), teal #17706E (player), brass #D9A441, night #2B3A67.
+Fonts: Bricolage Grotesque (display), Inter (UI). No blood; figures chip and clatter.
+
+Regions: Workshop bench · Paper harbour · Clockwork tower · Snow fair · Moonlit stage.
