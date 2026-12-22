@@ -17,7 +17,7 @@ OUT = pathlib.Path(sys.argv[1])
 W = 1440
 FONT_D = "font-family: 'Bricolage Grotesque', sans-serif"
 # Frame heights, measured in a browser (the boards are tall pages; keep under 8000).
-HEIGHTS = {"Backdrops": 4300, "Backdrops1": 3000, "Backdrops2": 3000, "Backdrops3": 3000, "Backdrops4": 3000}
+HEIGHTS = {"Backdrops": 3770, "Backdrops1": 2900, "Backdrops2": 2940, "Backdrops3": 2995, "Backdrops4": 2995}
 
 CH = chapters()
 NUMBERED = []  # (number, chapter index, map tuple)
@@ -33,7 +33,7 @@ def label_for(num, name, note):
 
 def stages_text(num):
     a, b = stage_range(num)
-    return f"Stages {a}–{b}"
+    return f"Levels {a}–{b}"
 
 
 def layer_strip():
@@ -71,7 +71,7 @@ def overview():
 
 def rule_chips():
     last = TOTAL
-    items = [(1, "Stages 1–10"), (2, "11–20"), (3, "21–30"), (None, "…"), (last - 1, f"{(last-2)*10+1}–{(last-1)*10}"),
+    items = [(1, "Levels 1–10"), (2, "11–20"), (3, "21–30"), (None, "…"), (last - 1, f"{(last-2)*10+1}–{(last-1)*10}"),
              (last, f"{(last-1)*10+1}–{last*10}"), (1, f"{last*10+1}–{last*10+10}")]
     chips = ""
     for k, (n, rng_text) in enumerate(items):
@@ -168,16 +168,16 @@ def overview_page(height):
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; {FONT_D}; font-size: 34px; font-weight: 700">The map rule: a new map every {STAGES_PER_MAP} stages</h2>
+<h2 style="margin: 0; {FONT_D}; font-size: 34px; font-weight: 700">The map rule: a new map every {STAGES_PER_MAP} levels</h2>
 <div style="display: flex; gap: 12px; align-items: stretch">{rule_chips()}</div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px">
 <section style="background: #FFFDF8; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; {FONT_D}; font-size: 28px; font-weight: 700">How the map is picked</h2>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5">
-<li>Map number = (stage − 1) ÷ {STAGES_PER_MAP}, rounded down, then wrapped over the {TOTAL} maps, plus 1.</li>
+<li>Map number = (level − 1) ÷ {STAGES_PER_MAP}, rounded down, then wrapped over the {TOTAL} maps, plus 1.</li>
 <li>Fixed order, never shuffled: the player always meets the maps in the sequence shown here.</li>
-<li>After map {TOTAL} (stages {(TOTAL-1)*10+1}–{TOTAL*10}) it starts again at map 1, and so on forever.</li>
-<li>The stage file no longer names a backdrop. Gameplay rules (ice, water, moving gears) stay in the stage file, so a look and a mechanic can pair freely.</li>
+<li>After map {TOTAL} (levels {(TOTAL-1)*10+1}–{TOTAL*10}) it starts again at map 1, and so on forever.</li>
+<li>The level file no longer names a backdrop. Gameplay rules (ice, water, moving gears) stay in the level file, so a look and a mechanic can pair freely.</li>
 <li>Reaching a new map is a moment: the old backdrop slides away and the new one drifts in.</li>
 </ul>
 </section>
@@ -204,25 +204,25 @@ def overview_page(height):
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5">
 <li>Each backdrop is three cards (sky, far, near) exported as SVG at 2×, like the character parts. Motion lives on the far and near cards only and never touches the playfield.</li>
 <li>Motion is ambient and loops forever: turning gears, falling snow, swaying lamps, twinkling lights, sliding waves. It freezes when the player turns on Reduce motion.</li>
-<li>The tabletop is shared by all {TOTAL} and is the stage set the placeholder surface will be replaced with. There are no curtains: the backdrop runs edge to edge.</li>
-<li>Gameplay never depends on the picture: platforms and crates are drawn on top by the stage.</li>
+<li>The tabletop is shared by all {TOTAL} and is the set the placeholder surface will be replaced with. There are no curtains: the backdrop runs edge to edge.</li>
+<li>Gameplay never depends on the picture: platforms and crates are drawn on top by the level.</li>
 </ul>
 </section>
 </section>
 
 <section style="background: #FFFDF8; border-radius: 18px; padding: 30px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; {FONT_D}; font-size: 28px; font-weight: 700">To approve</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 1000px">Tell me the numbers to keep, redo or swap (for example "keep 1–30, redo 37, swap 52 for something icy"). The next four boards show every map large and moving. Once approved I export each backdrop as three layers into <strong>assets/sprites/backdrops/</strong>, add the map rule to the stage loader, and wire the maps in.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 1000px">Tell me the numbers to keep, redo or swap (for example "keep 1–30, redo 37, swap 52 for something icy"). The next four boards show every map large and moving. Once approved I export each backdrop as three layers into <strong>assets/sprites/backdrops/</strong>, add the map rule to the level loader, and wire the maps in.</p>
 </section>'''
     return page("Board 8 · draft for review", f"Backgrounds: {TOTAL} painted card backdrops",
-                f"Twelve chapters of five maps. A new map every {STAGES_PER_MAP} stages, always in this order; after map {TOTAL} the order starts again at map 1. Every picture is drawn at the game's 1920 × 1080 with the real cast on it (you on the perch, a peg archer on a crate stack, a training dummy on the table), so you can judge whether the figures still read.",
+                f"Twelve chapters of five maps. A new map every {STAGES_PER_MAP} levels, always in this order; after map {TOTAL} the order starts again at map 1. Every picture is drawn at the game's 1920 × 1080 with the real cast on it (you on the perch, a peg archer on a crate stack, a training dummy on the table), so you can judge whether the figures still read.",
                 body, height)
 
 
 def detail_page(name, lo, hi, ci_list, height):
     body = detail_sections(ci_list)
     return page(f"Board 8{'abcd'[int(name[-1]) - 1]} · maps {lo}–{hi}", f"Maps {lo}–{hi}",
-                "Each map loops its motion quietly behind the action. Stage ranges are for the first pass through the maps.", body, height)
+                "Each map loops its motion quietly behind the action. Level ranges are for the first pass through the maps.", body, height)
 
 
 boards = {}

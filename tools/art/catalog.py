@@ -1,5 +1,5 @@
-"""The ordered catalog of backdrops: 12 chapters x 5 maps = 60. Map n dresses stages
-(n-1)*10+1 .. n*10 and the order wraps: stage 601 uses map 1 again (docs: Board 8)."""
+"""The ordered catalog of backdrops: 12 chapters x 5 maps = 60. Map n dresses levels
+(n-1)*10+1 .. n*10 and the order wraps: level 601 uses map 1 again (docs: Board 8)."""
 import importlib
 
 from backdrops import REGIONS, MOTION
@@ -48,5 +48,5 @@ def chapters():
 
 
 def stage_range(number):
-    """Stages covered by map `number` (1-based) on its first pass."""
+    """Levels covered by map `number` (1-based) on its first pass."""
     return (number - 1) * STAGES_PER_MAP + 1, number * STAGES_PER_MAP

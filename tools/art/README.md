@@ -33,4 +33,26 @@ python3 -I tools/art/export_parts.py
 - `src/gameplay/view/peg_figure_art.gd` (`PegFigureArt`) stacks the parts in game; keep its
   `ORIGIN`, the part lists and the glint position in step with this folder.
 
+## Heroes and boards
+
+- `heroes.py`: the eight purchasable heroes (the player figure with another hat and accessory).
+- `backdrops.py` (helpers and the first 20 maps), `backdrops_a.py` to `backdrops_d.py` (the other 40), `catalog.py` (the 60 in order),
+  `backdrop_css.py` (their animation), `preview_maps.py` (one module in a browser), `build_backdrops.py` (boards 8 to 8d). How to write a map: `BACKDROPS.md`.
+- `build_progression_boards.py <out> <curves.json>`: boards 15 (Heroes) and 16 (Progression), from real numbers exported by the balance simulation.
+
 Edit shapes only in `characters.py`; `build_board.py` and the exporter both read it.
+
+## Special arrows
+
+`arrowheads.py` is the single source for the 16 arrowheads (Blunt and 15 specials): prices,
+uses, icons, the launch, hit and after-effect of each, and the shared statuses. From it:
+
+```bash
+python3 -I tools/art/write_arrowheads_doc.py          # docs/ARROWHEADS.md
+python3 -I tools/art/build_arrow_board.py /tmp/arrows  # canvas board: the fifteen
+python3 -I tools/art/build_arrow_motion.py /tmp/arrows # canvas boards: statuses and the animations
+```
+
+The animations are CSS keyframes inside each board; they stop on a representative frame
+when the viewer has Reduce Motion on.
+
