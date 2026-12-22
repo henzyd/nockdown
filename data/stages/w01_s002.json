@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "w01_s002",
+  "name": "Glint and loose",
+  "region": "workshop",
+  "fall_y": 1150,
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1500, 600, 320, 24] }
+  ],
+  "props": [
+    { "type": "crate", "pos": [1150, 935] },
+    { "type": "crate", "pos": [1150, 845] }
+  ],
+  "enemies": [
+    { "type": "archer", "pos": [1150, 744] },
+    { "type": "dummy", "pos": [1620, 544] }
+  ],
+  "meta": {
+    "hint": "Watch for the glint, then shoot first",
+    "trick": "Knock the archer down mid wind-up"
+  }
+}

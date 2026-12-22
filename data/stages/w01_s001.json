@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "w01_s001",
+  "name": "First topple",
+  "region": "workshop",
+  "fall_y": 1150,
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1560, 640, 300, 24] }
+  ],
+  "props": [
+    { "type": "crate", "pos": [1180, 935] },
+    { "type": "crate", "pos": [1180, 845] },
+    { "type": "iron_crate", "pos": [1420, 935] }
+  ],
+  "enemies": [
+    { "type": "dummy", "pos": [1180, 744] },
+    { "type": "dummy", "pos": [1640, 582] },
+    { "type": "dummy", "pos": [1520, 922] }
+  ],
+  "meta": {
+    "hint": "Shove them off their perch",
+    "trick": "Topple the crate tower with one arrow"
+  }
+}

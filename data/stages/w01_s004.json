@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "w01_s004",
+  "name": "On the move",
+  "region": "workshop",
+  "fall_y": 1150,
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1100, 640, 600, 24] }
+  ],
+  "props": [
+    { "type": "crate", "pos": [1800, 935] }
+  ],
+  "enemies": [
+    { "type": "runner", "pos": [1400, 584], "patrol": [1180, 1620] },
+    { "type": "dummy", "pos": [1800, 834] }
+  ],
+  "meta": {
+    "hint": "Aim where the runner will be",
+    "trick": "Trip the runner with a leg shot"
+  }
+}
