@@ -19,10 +19,11 @@ func test_every_stage_builds() -> void:
 	for stage_id in StageCatalog.stage_ids():
 		var stage := StageCatalog.load_stage(stage_id)
 		var root := Node2D.new()
-		add_child_autofree(root)
+		add_child(root)
 		var enemies := StageBuilder.build(stage, root, Config.combat, Config.enemies)
 		assert_eq(enemies.size(), stage.enemies.size(), "%s: one PegEnemy per enemy" % stage_id)
 		assert_eq(root.get_child_count(), stage.statics.size() + stage.props.size() + stage.enemies.size())
+		await _clear(root)
 
 
 func test_enemies_stay_up_for_a_moment() -> void:
