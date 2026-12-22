@@ -23,7 +23,7 @@ build in the Workshop → harder stages and new regions.
 
 ### 3.1 The shot (`ShotModel`, `FocusMeter`, `combat.tres`)
 
-- Drag back anywhere on the right two-thirds of the screen. Direction sets angle,
+- Drag back from anywhere on the screen (buttons excepted). Direction sets angle,
   length sets power; release looses. Left-hand mode mirrors it.
 - Power rises smoothly up to a drag of 40% of viewport width (`full_power_drag_ratio`),
   with a curve (`power_exponent`) that keeps soft shots useful.
@@ -64,14 +64,18 @@ base and everything above falls. Falling props hurt enemies, never the player.
 
 ### 3.4 Arrowheads
 
-Blunt (unlimited, big shove) plus five specials with a few uses that **refill every
-stage**: Broadhead (damage), Hook-line (yank), Splitter (three-way), Tack (pin for 4 s),
-Spring (one bounce). Two arrowhead slots per stage.
+Blunt (unlimited, big shove) is always carried. Before each stage the player picks
+**three specials**; their few uses **refill every stage**. There are **15 specials**:
+Broadhead, Hook-line and Splitter are free from the start; the other twelve (Spring, Tack,
+Mallet, Feather, Saw, Drill, Ink, Balloon, Bolas, Magnet, Popper, Anchor) are bought in the
+store with **coins earned by playing**, never with real money or tickets (fair-play rule).
+Each region adds its heads to the store. Full list, effects, uses and proposed prices:
+design canvas board 9 (decided 2026-12-22; prices to tune after play-tests).
 
 M1 numbers (`data/config/arrowheads.tres`): Blunt ×1 weight, ×1 bite, unlimited.
 Broadhead ×0.6 weight, ×2 bite, 3 uses per stage. A spent special falls back to Blunt.
-The selector is a column of buttons on the left edge (left thumb; the right two-thirds
-is for aiming), hidden when a stage carries only Blunt. Stage files can set which
+The selector is a compact row of 110 px buttons in the top-right corner (the smallest
+size that meets the 48 dp touch rule); a draw starts anywhere else. It is hidden when a stage carries only Blunt. Stage files can set which
 arrowheads they carry; new arrowheads are taught alone, like enemies (Broadhead: stage 5).
 
 ### 3.5 Enemies (launch)
@@ -99,12 +103,12 @@ trick under its star and marks first-earned stars "New!". Defeat shows the stage
 
 ## 4. Gear
 
-Five slots, all visible on the figure: bow, 2 arrowheads, helmet, vest, charm.
+Six slots, all visible on the figure: bow, 3 arrowheads, helmet, vest, charm.
 
 | Slot | Changes | Earn | Coins | Tickets (paid) |
 |---|---|---|---|---|
 | Bow | Draw, Sight, Steady | Boss frames; crafted rares | Shop frames, upgrades | Looks only |
-| Arrowheads | Uses per stage | One type per region | More uses | Trails only |
+| Arrowheads | Uses per stage | 3 free; the rest in the store as regions open | New heads, more uses | Trails only |
 | Helmet | Less head damage | Star milestones | 3 tiers/region | Looks only |
 | Vest | More health | Gauntlet milestones | 3 tiers/region | Looks only |
 | Charm | One perk | Daily streaks | — | — |
