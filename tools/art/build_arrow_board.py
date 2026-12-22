@@ -73,15 +73,15 @@ inner = f'''<div style="width: {W}px; min-height: {H}px; box-sizing: border-box;
 {icon_svg("spring", 120, 60, label="Spring arrowhead")}
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
 <h3 style="margin: 0; {FONT}; font-size: 24px; font-weight: 700">Spring</h3>
-<p style="margin: 0; font-size: 14px; line-height: 1.45">Bounces once off any surface, keeping its speed. 3 uses a stage.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Bounces once off any surface, keeping its speed. 3 uses a stage. In the store from level 5.</p>
 <p style="margin: 0; font-size: 13px; color: #3A3F4E">A 10-second clip shows it in play before you buy.</p>
 </div>
-<button style="min-height: 56px; padding: 0 22px; border-radius: 16px; border: 3px solid #0D4D4B; background: {TEAL}; color: {PAPER}; font-size: 17px; font-weight: 700; font-family: Inter, sans-serif">Buy · 200 coins</button>
+<button style="min-height: 56px; padding: 0 22px; border-radius: 16px; border: 3px solid #0D4D4B; background: {TEAL}; color: {PAPER}; font-size: 17px; font-weight: 700; font-family: Inter, sans-serif">Buy · {next(h[2] for h in HEADS if h[1] == "spring")} coins</button>
 </div>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5">
-<li>Coins only. Each region adds its heads to the store as you reach it.</li>
+<li>Coins only. A new head reaches the store every 5 levels, from level 5 to 60.</li>
 <li>Coins also buy extra uses per stage (the GDD's arrowhead upgrades).</li>
-<li>Proposed income, to tune after play-tests: 40 coins for a first clear, 10 per new star, 5 for a replay. The Workshop's ten stages pay about 700, enough for Spring, Tack and Mallet.</li>
+<li>Prices run from 500 coins (Spring) to 4,800 (Anchor), set by the progression store to match coin income across the levels.</li>
 </ul>
 </section>
 </div>

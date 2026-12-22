@@ -54,6 +54,130 @@ HEADS = [
  ("Anchor", "anchor", 900, 2, "Moonlit stage", "Drops steeply at double weight and crushes down through stacks.", "Enemies under shelves"),
 ]
 
+# Prices and unlock levels come from the progression store, the single source
+# for them (data/progression/specials.json, decided 2026-12-22). The region
+# column becomes "Level N" (the level at which the head reaches the store).
+def _apply_store_prices():
+    import json, pathlib
+    path = pathlib.Path(__file__).resolve().parents[2] / "data" / "progression" / "specials.json"
+    if not path.exists():
+        return
+    store = {s["id"]: s for s in json.loads(path.read_text())["specials"]}
+    for i, h in enumerate(HEADS):
+        s = store.get(h[1])
+        if s is None:
+            raise SystemExit(f"{h[1]} is missing from {path}")
+        HEADS[i] = (h[0], h[1], int(s["price"]), h[3], f"level {int(s.get('unlock_level', 1))}", h[5], h[6])
+    extra = set(store) - {h[1] for h in HEADS}
+    if extra:
+        raise SystemExit(f"specials.json has heads the spec doesn't: {sorted(extra)}")
+
+_apply_store_prices()
+
+
 def icon_svg(hid, w=120, h=60, label=""):
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
     return f'<svg {aria} viewBox="0 0 124 60" width="{w}" height="{h}" style="display: block; overflow: visible">{ICONS[hid]()}</svg>'
+
+# ---------------------------------------------------------------------------
+# Statuses: lasting effects on an enemy after a special arrow lands.
+# Base archer timing (data/config/enemies.tres): wind-up 0.6 s, 4 s between shots.
+# id: (name, what it does, numbers, colour)
+STATUSES = {
+ "slowed":   ("Slowed",   "Winds up and walks slower.", "Wind-up ×1.6 (0.6 → 1.0 s), time between shots ×1.6 (4 → 6.4 s), walking ×0.5", "#46679B"),
+ "stunned":  ("Stunned",  "Can't shoot or walk; stars circle its head.", "No actions; an archer's wind-up is cancelled", "#7E5A12"),
+ "pinned":   ("Pinned",   "Held fast where it stands.", "No shooting, no walking, can't be shoved off", WALNUT),
+ "chipped":  ("Chipped",  "A crack shows; it takes more damage.", "Damage taken ×1.5", RED),
+ "held":     ("Held",     "A taut line holds it toward you.", "Can't walk away; leans toward you", "#80522A"),
+ "flinch":   ("Flinching","Its next shot comes late.", "Next shot delayed +1 s per hit", "#56616F"),
+ "tickled":  ("Tickled",  "Laughing too hard to aim.", "Can't shoot", "#A8492E"),
+ "inked":    ("Inked",    "Ink in its eyes: its next shots fly wild.", "Next 2 shots ±20° off target", NIGHT),
+ "lifted":   ("Lifted",   "Floats up on a balloon, then drops.", "Rises ~120 px, drifts with the shove, can't act; falls when it pops", NIGHT),
+ "tangled":  ("Tangled",  "Legs wrapped: no walking; a moving figure topples.", "No walking; a runner or moving figure falls over", "#80522A"),
+ "disarmed": ("Disarmed", "Its shield is gone.", "No shield for the rest of the stage", STEEL_DARK),
+ "squashed": ("Squashed", "Flattened by a heavy hit.", "Height ×0.7, walking ×0.5, wind-up ×1.3", STEEL_DARK),
+}
+
+# Per arrowhead: what the launch, the hit and the after-effect look like and do.
+# after = list of (status id, seconds or None for 'rest of stage' / 'shots')
+MOTION = {
+ "blunt":     {"launch": "Plain arc; the wooden knob wobbles slightly.",
+               "hit": "Woody knock and a big shove; chips fly back.",
+               "after": [], "after_text": "None: the shove is the effect. Knock it off its perch."},
+ "broadhead": {"launch": "Flat, fast arc with a thin red streak behind it.",
+               "hit": "Deep thunk, the figure flashes and a crack opens.",
+               "after": [("chipped", 6)], "after_text": "Chipped for 6 s: the next hits do 1.5× damage."},
+ "hook_line": {"launch": "A line pays out behind the arrow from your bow.",
+               "hit": "The hook bites, the line snaps taut and yanks the target toward you.",
+               "after": [("held", 2)], "after_text": "Held for 2 s: it can't walk away while the line is taut."},
+ "splitter":  {"launch": "At the top of its arc it bursts into three with a puff of teal feathers.",
+               "hit": "Three small hits spread across the target.",
+               "after": [("flinch", None)], "after_text": "Flinching: each hit delays its next shot by 1 s."},
+ "spring":    {"launch": "The coil compresses and twangs as it leaves the bow.",
+               "hit": "Boing: it bounces off the floor or wall, then strikes.",
+               "after": [("slowed", 4)], "after_text": "Dizzy, so Slowed for 4 s: it attacks less often."},
+ "tack":      {"launch": "A brass glint spins at the tip.",
+               "hit": "Thock: the target is tacked to the surface behind it.",
+               "after": [("pinned", 4), ("slowed", 2)], "after_text": "Pinned for 4 s, then Slowed for 2 s while it works loose."},
+ "mallet":    {"launch": "Heavy and slow to turn; a lower, wobbling arc.",
+               "hit": "Bonk: a huge shove, stars burst.",
+               "after": [("stunned", 1.5), ("slowed", 3)], "after_text": "Stunned for 1.5 s, then Slowed for 3 s."},
+ "feather":   {"launch": "Drifts gently, swaying; the aim preview shows the whole flight.",
+               "hit": "A soft tickle; the target giggles.",
+               "after": [("tickled", 3)], "after_text": "Tickled for 3 s: laughing too hard to shoot."},
+ "saw":       {"launch": "The blade spins in flight.",
+               "hit": "Cuts straight through a crate, plank or rope.",
+               "after": [], "after_text": "Whatever stood on the cut piece loses its footing and falls."},
+ "drill":     {"launch": "Spins along its length on a flatter, faster line.",
+               "hit": "Bores through the first thing it hits and flies on.",
+               "after": [("chipped", 4)], "after_text": "Leaves a hole: figures it passes through are Chipped for 4 s; crates lose one hit."},
+ "ink":       {"launch": "A wobbling ink drop trails behind.",
+               "hit": "Splat: ink across the target's eyes.",
+               "after": [("inked", None)], "after_text": "Inked: its next 2 shots fly wild, 20° off."},
+ "balloon":   {"launch": "A small balloon trails on a string.",
+               "hit": "The balloon ties on and inflates.",
+               "after": [("lifted", 3)], "after_text": "Lifted for 3 s, then the balloon pops and it drops where it drifted."},
+ "bolas":     {"launch": "Two weights whirl around the shaft.",
+               "hit": "The cord wraps the legs.",
+               "after": [("tangled", 4)], "after_text": "Tangled for 4 s: no walking, and a moving figure topples."},
+ "magnet":    {"launch": "Curves slightly toward nearby metal.",
+               "hit": "Clang: a shield or helm is torn away to the arrow.",
+               "after": [("disarmed", None)], "after_text": "Disarmed for the rest of the stage; iron crates are dragged instead."},
+ "popper":    {"launch": "A fuse sparkles at the tip.",
+               "hit": "Pop: a ring of confetti shoves everything within 160 px.",
+               "after": [("slowed", 3)], "after_text": "Everyone in the ring is startled, so Slowed for 3 s."},
+ "anchor":    {"launch": "Drops steeply at double weight.",
+               "hit": "Crushes down through stacks and shelves.",
+               "after": [("squashed", 5)], "after_text": "Squashed for 5 s: shorter, slower to walk and to wind up."},
+}
+
+# ---------------------------------------------------------------------------
+# In-game numbers, exported to data/config/arrowheads.tres by
+# tools/art/write_arrowheads_tres.py. weight/bite multiply CombatConfig.arrow_mass
+# and EnemyConfig.arrow_bite; gravity/speed multiply the arrow's gravity and launch
+# speed (the aim preview follows them). statuses: status id -> seconds (0 = until
+# used up / rest of stage). power and radius are per-behaviour strengths.
+PHYSICS = {
+ #  id           weight bite  grav  speed behaviour  power  radius statuses
+ "blunt":     (1.0,  1.0,  1.0,  1.0,  "",        0,     0,   {}),
+ "broadhead": (0.6,  2.0,  1.0,  1.0,  "",        0,     0,   {"chipped": 6}),
+ "hook_line": (0.8,  0.5,  1.0,  1.0,  "hook",    700,   0,   {"held": 2}),
+ "splitter":  (0.6,  0.6,  1.0,  1.0,  "split",   9,     0,   {"flinch": 0}),
+ "spring":    (1.0,  1.0,  1.0,  1.0,  "bounce",  1,     0,   {"slowed": 4}),
+ "tack":      (0.7,  0.5,  1.0,  1.0,  "pin",     0,     0,   {"pinned": 4, "slowed": 6}),
+ "mallet":    (3.0,  0.0,  1.25, 0.9,  "",        0,     0,   {"stunned": 1.5, "slowed": 4.5}),
+ "feather":   (0.4,  0.3,  0.35, 0.65, "",        0,     0,   {"tickled": 3}),
+ "saw":       (1.0,  1.0,  1.0,  1.0,  "cut",     0,     0,   {}),
+ "drill":     (1.0,  1.2,  0.5,  1.1,  "pierce",  1,     0,   {"chipped": 4}),
+ "ink":       (0.6,  0.5,  1.0,  1.0,  "",        0,     0,   {"inked": 0}),
+ "balloon":   (0.6,  0.3,  1.0,  1.0,  "lift",    0,     0,   {"lifted": 3}),
+ "bolas":     (0.8,  0.5,  1.0,  1.0,  "wrap",    0,     0,   {"tangled": 4}),
+ "magnet":    (1.0,  0.5,  1.0,  1.0,  "magnet",  420,   0,   {"disarmed": 0}),
+ "popper":    (0.6,  0.0,  1.0,  1.0,  "burst",   480,   160, {"slowed": 3}),
+ "anchor":    (3.0,  1.5,  2.0,  1.0,  "heavy",   2,     0,   {"squashed": 5}),
+}
+PREVIEW_FULL = {"feather"}
+HEAD_COLORS = {"blunt": "#1E2230", "broadhead": "#C8401F", "hook_line": "#D9A441", "splitter": "#17706E",
+               "spring": "#D9A441", "tack": "#D9A441", "mallet": "#C98A4B", "feather": "#FFFDF8", "saw": "#8C8F99",
+               "drill": "#8C8F99", "ink": "#2B3A67", "balloon": "#2B3A67", "bolas": "#8C8F99", "magnet": "#C8401F",
+               "popper": "#D9A441", "anchor": "#555A66"}
