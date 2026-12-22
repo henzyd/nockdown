@@ -1,0 +1,604 @@
+{
+ "schema": 1,
+ "arenas": [
+  {
+   "id": "open_table",
+   "statics": [],
+   "props": [
+    {
+     "type": "crate",
+     "pos": [
+      1180,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1180,
+      845
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "kind": "ground",
+     "pos": [
+      780,
+      924
+     ],
+     "patrol": [
+      690,
+      880
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1020,
+      924
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1180,
+      744
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1330,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1480,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1630,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1780,
+      924
+     ],
+     "patrol": [
+      1700,
+      1850
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      900,
+      924
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crate_towers",
+   "statics": [],
+   "props": [
+    {
+     "type": "crate",
+     "pos": [
+      1150,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1150,
+      845
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1450,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1450,
+      845
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1450,
+      755
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1750,
+      935
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "kind": "stack",
+     "pos": [
+      1150,
+      744
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1450,
+      654
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1750,
+      834
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1300,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1600,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      800,
+      924
+     ],
+     "patrol": [
+      690,
+      900
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      950,
+      924
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shelf_and_floor",
+   "statics": [
+    {
+     "kind": "shelf",
+     "rect": [
+      1200,
+      560,
+      560,
+      24
+     ]
+    }
+   ],
+   "props": [],
+   "slots": [
+    {
+     "kind": "shelf",
+     "pos": [
+      1300,
+      504
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1500,
+      504
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1700,
+      504
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      800,
+      924
+     ],
+     "patrol": [
+      690,
+      900
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1000,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1250,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1450,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1700,
+      924
+     ],
+     "patrol": [
+      1600,
+      1800
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two_shelves",
+   "statics": [
+    {
+     "kind": "shelf",
+     "rect": [
+      1350,
+      600,
+      300,
+      24
+     ]
+    },
+    {
+     "kind": "shelf",
+     "rect": [
+      1650,
+      420,
+      240,
+      24
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "crate",
+     "pos": [
+      1000,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1000,
+      845
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "kind": "shelf",
+     "pos": [
+      1420,
+      544
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1580,
+      544
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1730,
+      364
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1810,
+      364
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1000,
+      744
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      800,
+      924
+     ],
+     "patrol": [
+      690,
+      900
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1200,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1750,
+      924
+     ],
+     "patrol": [
+      1680,
+      1850
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staircase",
+   "statics": [
+    {
+     "kind": "shelf",
+     "rect": [
+      1650,
+      420,
+      230,
+      24
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "crate",
+     "pos": [
+      1100,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1300,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1300,
+      845
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1500,
+      935
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1500,
+      845
+     ]
+    },
+    {
+     "type": "crate",
+     "pos": [
+      1500,
+      755
+     ]
+    },
+    {
+     "type": "iron_crate",
+     "pos": [
+      1700,
+      935
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "kind": "stack",
+     "pos": [
+      1100,
+      834
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1300,
+      744
+     ]
+    },
+    {
+     "kind": "stack",
+     "pos": [
+      1500,
+      654
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      800,
+      924
+     ],
+     "patrol": [
+      690,
+      900
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      950,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1810,
+      924
+     ],
+     "patrol": [
+      1760,
+      1850
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1740,
+      364
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1810,
+      364
+     ]
+    }
+   ]
+  },
+  {
+   "id": "high_wire",
+   "statics": [
+    {
+     "kind": "shelf",
+     "rect": [
+      900,
+      520,
+      700,
+      24
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "iron_crate",
+     "pos": [
+      1560,
+      935
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "kind": "shelf",
+     "pos": [
+      1000,
+      464
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1300,
+      464
+     ],
+     "patrol": [
+      1100,
+      1500
+     ]
+    },
+    {
+     "kind": "shelf",
+     "pos": [
+      1550,
+      464
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      800,
+      924
+     ],
+     "patrol": [
+      690,
+      880
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1100,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1350,
+      924
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1750,
+      924
+     ],
+     "patrol": [
+      1680,
+      1850
+     ]
+    },
+    {
+     "kind": "ground",
+     "pos": [
+      1810,
+      924
+     ]
+    }
+   ]
+  }
+ ]
+}
