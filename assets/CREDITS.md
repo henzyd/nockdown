@@ -27,6 +27,7 @@ WAV and MP3 sources were converted to Ogg Vorbis (oggenc, quality 5); file names
 |---|---|---|---|---|---|---|---|
 | `assets/audio/sfx/tinysized_sfx/` | Fantasy Sound Effects (Tinysized SFX) | Vehicle (vehiclemusic.eu) | [opengameart.org/content/fantasy-sound-effects-tinysized-sfx](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | CC0 1.0 (page and included `readme.txt`) | 96 | Arrow, quiver, wood, whoosh and coin sounds | 2026-12-22 |
 | `assets/audio/sfx/oga_applause/well_done.ogg` | "Well done" | qubodup | [opengameart.org/content/well-done](https://opengameart.org/content/well-done) | CC0 on the page; the file name says "CCBY3", so we credit the author in case the older CC-BY 3.0 applies | 1 | Applause on a stage clear | 2026-12-22 |
+| `assets/audio/music/happy_clappy_loop.ogg` | Happy Clappy Loop | OwlishMedia | [opengameart.org/content/happy-clappy-loop](https://opengameart.org/content/happy-clappy-loop) | CC0 1.0 | 1 | Hub and Workshop-bench music | 2026-12-22 |
 
 ## Sprites, textures and UI
 
