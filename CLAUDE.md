@@ -13,7 +13,9 @@ This file is the standing brief for anyone (human or AI) working on the project.
 | [README.md](README.md) | Setup, running, tests, project layout |
 | [docs/GDD.md](docs/GDD.md) | Game design in text: rules, controls, enemies, props, gear, economy |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Godot architecture, folder layout, autoloads, the shot end to end |
+| [docs/PROGRESSION.md](docs/PROGRESSION.md) | Heroes, gear, difficulty curve, enemy boosts, coin rewards, upgrade advice, map rotation. Says "level" for what older docs call a stage |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Milestones with acceptance criteria |
+| [docs/ARROWHEADS.md](docs/ARROWHEADS.md) | Every arrowhead: price, uses, launch, hit, after-effect, statuses, and how to change them |
 | [docs/assets/asset-candidates.md](docs/assets/asset-candidates.md) | Licence-checked shortlist of public assets |
 | `../assets/` (shared library) | Downloaded, virus-scanned packs shared by all the games, grouped by source; see its README.md and MANIFEST.md |
 | [docs/replica-test/](docs/replica-test/) | Genre research notes from playing the reference game, plus `tools/aim.py` |

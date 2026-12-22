@@ -19,13 +19,24 @@ and understand knockdown without text.
 - ✅ Enemies: peg archer (shoots back with wind-up), shield bearer, runner. Health,
   head/chest/leg hit zones, trip stun. Player health and defeat/retry (stars still to do).
   Stages w01_s002–s004 teach one enemy each.
-- ✅ Arrowheads: Blunt and Broadhead (3 uses per stage), selector column, stage 5 teaches it.
+- ✅ Progression (docs/PROGRESSION.md): levels (not stages) get harder with a threat curve, enemy boosts, waves capped at five on screen and four shooting, generated levels from 11, coin rewards, gear tiers, eight heroes, special-arrow store data, upgrade advice, map rotation rule. Tested, including a simulation of the whole climb. The **Shop** (Gear, Heroes and Arrows tabs) and the **level briefing** are built and tested (`ShopScreen`, `BriefingScreen`; reached from the briefing and the result panel). **Not yet built:** hero portraits in the shop (rows are text only, `# PLACEHOLDER:` in `shop_screen.gd`, until the hat parts are exported from `tools/art/heroes.py`), a hub or menu to reach the shop outside a level, wiring special arrows beyond Broadhead, and the 60 backdrop maps (approved art still to come).
+- ✅ Arrowheads: all 16 heads (Blunt plus 15 specials) and their 12 statuses, built to
+  docs/ARROWHEADS.md; compact selector row in the top-right corner (Blunt plus up to 3
+  specials); stage 5 teaches the Broadhead. Loadout picker in the level briefing (`LoadoutPicker`:
+  tap a slot then a head, Suggest, ticks on heads that counter the level; teaching levels
+  1–10 show their own heads read-only). Bought in the shop's Arrows tab.
 - ✅ Player health, defeat and clear flow, three-star result: trick shots per stage, result
   panel, best stars saved (SaveService).
 - Hub screen (Play, side modes greyed out), pause menu.
 - First real art pass (own work): ✅ peg figures (player, dummy, archer, shield bearer, runner:
   part SVGs from `tools/art/`, `PegFigureArt`); crates, stage set and curtains still to do.
 - ✅ Starter SFX, music, fonts and hit particles from the shared library (docs/ARCHITECTURE.md §9).
+- ✅ Ten Workshop stages (`w01_s001`–`w01_s010`): stages 6–10 mix the enemies already taught.
+  `tools/probe/` fires a sweep of single shots at a stage and reports what each can reach;
+  every enemy in all ten can be knocked down. The validator rejects archers out of range.
+- ✅ Fixes from play-testing: a draw starts anywhere except on a button; the drag line is gone
+  (the dotted aim stays); arrows fly without air drag so they follow the aim preview and enemy
+  aim; a one-take sound in "no repeats" mode froze the game on the second knockdown.
 
 ### Placeholders to replace in M1
 

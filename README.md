@@ -7,12 +7,12 @@ You are a carved wooden archer on a tabletop toy theatre. Drag back to aim (time
 while you draw), release to loose, and knock rival peg-figures off their perches, topple
 the crates under them or cut the rope that holds them up.
 
-**Status:** M1 vertical slice in progress. Five Workshop stages are playable on desktop
+**Status:** M1 vertical slice in progress. Ten Workshop stages are playable on desktop
 (data files in `data/stages/`): drag-to-shoot, focus slow-mo, breakable and sturdy crates,
 hit zones, and three enemy types (peg archer, shield bearer, runner) plus training
 dummies. Blunt and Broadhead arrowheads with a selector. Sound effects, Workshop music and
 hit particles. Player health; a result panel with
-three stars (clear, no hits, the stage's trick shot) saved between sessions. 89 passing tests. The design is
+three stars (clear, no hits, the stage's trick shot) saved between sessions. 102 passing tests. The design is
 on the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a); see
 [docs/ROADMAP.md](docs/ROADMAP.md).
 

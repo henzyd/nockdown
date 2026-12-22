@@ -1,5 +1,9 @@
 # Nockdown — Game Design Document (v0.1)
 
+> **Terminology:** a *level* is what this document and older code call a *stage*. New text says level.
+> How levels get harder, and what the player buys to keep up, is in [PROGRESSION.md](PROGRESSION.md),
+> which supersedes the counts in §3.6 (3 to 5 enemies) and the stage-count language in §3.4.
+
 Text companion to the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a).
 The canvas is the source of truth for look and layout; this file is the source of
 truth for rules and numbers. Tunables live in `data/config/`.
@@ -69,8 +73,10 @@ Blunt (unlimited, big shove) is always carried. Before each stage the player pic
 Broadhead, Hook-line and Splitter are free from the start; the other twelve (Spring, Tack,
 Mallet, Feather, Saw, Drill, Ink, Balloon, Bolas, Magnet, Popper, Anchor) are bought in the
 store with **coins earned by playing**, never with real money or tickets (fair-play rule).
-Each region adds its heads to the store. Full list, effects, uses and proposed prices:
-design canvas board 9 (decided 2026-12-22; prices to tune after play-tests).
+A new head reaches the store every 5 levels (levels 5 to 60); prices from 500 to 4,800 coins
+(`data/progression/specials.json`). Full list, effects, uses and prices:
+[docs/ARROWHEADS.md](ARROWHEADS.md) and the canvas's Special arrows page (decided 2026-12-22;
+prices from the progression store, `data/progression/specials.json`).
 
 M1 numbers (`data/config/arrowheads.tres`): Blunt ×1 weight, ×1 bite, unlimited.
 Broadhead ×0.6 weight, ×2 bite, 3 uses per stage. A spent special falls back to Blunt.

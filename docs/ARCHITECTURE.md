@@ -51,7 +51,7 @@ nockdown/
 │   ├── ui/                       screens/, components/, theme/, shaders/
 │   ├── audio/                    sound bank and players
 │   └── platform/                 ads/, analytics/ facades
-├── tools/                        art/ (character SVG source and exporter), stage tools (M1)
+├── tools/                        art/ (character SVG source and exporter), probe/ (stage reach probe)
 ├── tests/                        GUT: unit/, integration/, stages/, helpers/
 └── docs/                         GDD, ARCHITECTURE, ROADMAP, research (.gdignore)
 ```
@@ -137,6 +137,20 @@ then checks that no enemy falls over in the first 1.5 s and that every archer ca
 
 Dev shortcut: `godot --path . -- --stage=w01_s003` opens a given stage.
 
+**Stage probe.** `tools/probe/stage_probe.tscn` builds a stage again and again, fires one arrow
+per trial across a sweep of angles, speeds and carried arrowheads (enemies don't shoot back),
+and prints, per enemy, how many shots hurt it and how many knocked it down, with an example
+shot, plus the most enemies one arrow downed (for `multi_knock` tricks). About 2 s a stage:
+
+```bash
+godot --headless --fixed-fps 60 --path . res://tools/probe/stage_probe.tscn -- --stage=w01_s006
+```
+
+**Gate test notes.** The archer gate builds each stage with the aim error set to zero, so it
+checks that nothing blocks an archer's path rather than testing the dice. It counts hits with
+a plain signal connection: GUT's `watch_signals` hangs at teardown (the process spins and never
+exits) when the watched object was freed during the test, as each stage's root is.
+
 ---
 
 ## 7. Enemies and hits
@@ -182,7 +196,7 @@ done, arrows) from `PlayerHealth` and `TrickTracker`, records it in
 `ResultPanel` (`src/ui/screens/`), built in code from `UiTokens` and `UiStyle`.
 
 `SaveService` (autoload) mirrors Sandveyor's: versioned JSON in `user://save.json`
-(`{ "version": 1, "stages": { id: { "stars": [clear, no_hits, trick], "attempts", "best_arrows" } } }`),
+(`{ "version": 2, "stages": { id: { "stars": [clear, no_hits, trick], "attempts", "best_arrows" } }, "highest_level": n, "build": { coins, tiers, quiver, heroes, hero, specials, equipped } }`; a version 1 file loads with a fresh build),
 atomic writes via a `.tmp` file, a flush at the end of any frame with changes and on app
 pause or close, and a corrupt or too-new file moved aside to `save.json.bad`. Headless runs
 keep progress in memory only.
@@ -219,3 +233,15 @@ figure goes down), `sparks` (shield blocks), `twinkle` (head hits) and `crate_bu
 particles suit the Compatibility renderer; bursts stay small (6–14 particles, under 0.8 s).
 Textures are Kenney Particle Pack images scaled to 128 px; splinters are a rectangle made
 in code.
+
+---
+
+## 10. Progression and levels
+
+Heroes, gear, power, difficulty, rewards and generated levels are specified in
+[PROGRESSION.md](PROGRESSION.md). In short: `PlayerBuild` (in `PlayerProgress`) owns coins and
+purchases and computes `PlayerStats`; `DifficultyCurve.at(level)` gives a `LevelDifficulty` that
+`stage.gd` applies to every enemy (`boosted_config`, mass, elites, wave caps) and to the HUD
+rating; levels after the hand-made ones come from `LevelGenerator` through `LevelCatalog`, and
+`StageBuilder.spawn_wave` brings later waves in. `StageValidator` allows up to 8 enemies in
+waves of at most 5.
