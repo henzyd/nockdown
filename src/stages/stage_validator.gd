@@ -4,7 +4,9 @@ extends RefCounted
 ## (docs/ARCHITECTURE.md §6, docs/GDD.md §3.6). A stage ships only if
 ## validate() returns no errors.
 
-const MAX_ENEMIES := 5  # docs/GDD.md §3.6: 3 to 5 per stage (early tutorials may have fewer)
+## Most enemies in a level (docs/PROGRESSION.md §6); how many stand at once is capped per wave.
+const MAX_ENEMIES := 8
+const MAX_ALIVE := 5
 ## Enemies and props must start on screen at the narrowest aspect (16:9).
 const SCREEN := Rect2(0, 0, 1920, 1080)
 ## The bow sits in the left third, so targets are ahead of it.
@@ -68,6 +70,7 @@ static func _check_props(stage: StageData, errors: PackedStringArray) -> void:
 static func _check_enemies(stage: StageData, errors: PackedStringArray) -> void:
 	if stage.enemies.is_empty() or stage.enemies.size() > MAX_ENEMIES:
 		errors.append("enemies: need 1 to %d, got %d" % [MAX_ENEMIES, stage.enemies.size()])
+	_check_waves(stage, errors)
 	for i in stage.enemies.size():
 		var pos: Vector2 = stage.enemies[i].pos
 		var field := "enemies[%d]" % i
@@ -105,6 +108,21 @@ static func _check_patrol(stage: StageData, enemy: Dictionary, field: String, er
 		errors.append("%s.patrol: start x %s is outside the patrol" % [field, pos.x])
 	if patrol.x - stage.bow.x < MIN_ENEMY_DISTANCE_X or patrol.y > SCREEN.end.x:
 		errors.append("%s.patrol: must stay on screen and %d px right of the bow" % [field, MIN_ENEMY_DISTANCE_X])
+
+
+## Waves count up from 1 without gaps, and no wave puts more than MAX_ALIVE on screen.
+static func _check_waves(stage: StageData, errors: PackedStringArray) -> void:
+	var sizes := {}
+	for i in stage.enemies.size():
+		var wave: int = stage.enemies[i].wave
+		if wave < 1:
+			errors.append("enemies[%d].wave: must be 1 or more" % i)
+		sizes[wave] = int(sizes.get(wave, 0)) + 1
+	for wave in range(1, stage.wave_count() + 1):
+		if not sizes.has(wave):
+			errors.append("enemies: wave %d is empty (waves must be numbered 1, 2, 3 without gaps)" % wave)
+		elif sizes[wave] > MAX_ALIVE:
+			errors.append("enemies: wave %d has %d enemies; at most %d may stand at once" % [wave, sizes[wave], MAX_ALIVE])
 
 
 static func _check_on_screen(stage: StageData, pos: Vector2, field: String, errors: PackedStringArray) -> void:
@@ -155,11 +173,13 @@ static func _check_overlaps(stage: StageData, errors: PackedStringArray) -> void
 	for i in stage.props.size():
 		bodies.append({"field": "props[%d]" % i, "rect": body_rect(stage.props[i])})
 	for i in stage.enemies.size():
-		bodies.append({"field": "enemies[%d]" % i, "rect": body_rect(stage.enemies[i])})
+		bodies.append({"field": "enemies[%d]" % i, "rect": body_rect(stage.enemies[i]), "wave": stage.enemies[i].wave})
 	for a in bodies.size():
 		for i in stage.statics.size():
 			if bodies[a].rect.intersects(stage.statics[i].rect):
 				errors.append("%s overlaps statics[%d]" % [bodies[a].field, i])
 		for b in range(a + 1, bodies.size()):
+			if bodies[a].has("wave") and bodies[b].has("wave") and bodies[a].wave != bodies[b].wave:
+				continue  # different waves are never on screen together
 			if bodies[a].rect.intersects(bodies[b].rect):
 				errors.append("%s overlaps %s" % [bodies[a].field, bodies[b].field])

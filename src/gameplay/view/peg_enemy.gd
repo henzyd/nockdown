@@ -25,6 +25,8 @@ var is_down := false
 ## Cleared by the stage when it ends, so nobody keeps shooting.
 var active := true
 var has_shield := false
+## Elite enemies have more health and weigh more; their health bar has a brass rim.
+var elite := false
 ## Stage-file enemy type (dummy, archer, shield, runner); set by StageBuilder.
 var kind := "dummy"
 var health: EnemyHealth
@@ -184,10 +186,12 @@ func _draw_overlay() -> void:
 	if is_down:
 		return
 	var top := HEIGHT / 2.0 + art.top_y()  # hat tip, in this body's frame
-	if health.health < health.max_health:
+	if elite or health.health < health.max_health:
 		var y := top - 26.0  # above the stun stars
 		_overlay.draw_rect(Rect2(-26, y, 52, 6), Color(INK, 0.25))
 		_overlay.draw_rect(Rect2(-26, y, 52 * health.ratio(), 6), BODY)
+		if elite:
+			_overlay.draw_rect(Rect2(-28, y - 2, 56, 10), BRASS, false, 2.0)
 	StatusDraw.draw(_overlay, statuses, top, HEIGHT / 2.0, Time.get_ticks_msec() / 1000.0)
 	if health.is_stunned():
 		var t := Time.get_ticks_msec() / 200.0

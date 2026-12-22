@@ -26,7 +26,8 @@ var bow: Vector2 = Vector2.ZERO
 var statics: Array[Dictionary] = []
 ## { "type": String, "pos": Vector2 (centre), "size": Vector2, "hits": int }
 var props: Array[Dictionary] = []
-## { "type": String, "pos": Vector2 (centre), "patrol": Vector2 (min_x, max_x; runners only) }
+## { "type": String, "pos": Vector2 (centre), "patrol": Vector2 (min_x, max_x; runners only),
+## "wave": int (1-based; later waves appear once the one before is down), "elite": bool }
 var enemies: Array[Dictionary] = []
 ## The trick-shot star: { "type": ..., "text": ..., ... } (see TrickTracker).
 var trick: Dictionary = {}
@@ -121,10 +122,19 @@ func _parse_enemy(raw: Variant, field: String) -> void:
 	var type := str(raw.get("type", ""))
 	if not ENEMY_TYPES.has(type):
 		parse_errors.append("%s.type: unknown enemy '%s'" % [field, type])
-	var enemy := {"type": type, "pos": _to_vec2(raw.get("pos"), field + ".pos")}
+	var enemy := {"type": type, "pos": _to_vec2(raw.get("pos"), field + ".pos"),
+			"wave": _to_int(raw.get("wave", 1), field + ".wave"), "elite": bool(raw.get("elite", false))}
 	if type == "runner":
 		enemy.patrol = _to_vec2(raw.get("patrol"), field + ".patrol")
 	enemies.append(enemy)
+
+
+## Number of waves (the highest wave number used).
+func wave_count() -> int:
+	var n := 1
+	for e in enemies:
+		n = maxi(n, int(e.wave))
+	return n
 
 
 ## Wraps each array element with its field name; reports a non-array once.
