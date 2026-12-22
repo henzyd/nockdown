@@ -19,11 +19,12 @@ and understand knockdown without text.
 - ✅ Enemies: peg archer (shoots back with wind-up), shield bearer, runner. Health,
   head/chest/leg hit zones, trip stun. Player health and defeat/retry (stars still to do).
   Stages w01_s002–s004 teach one enemy each.
-- Arrowheads: Blunt and one special with per-stage uses; selector UI.
-- Player health, defeat and clear flow, three-star result.
+- ✅ Arrowheads: Blunt and Broadhead (3 uses per stage), selector column, stage 5 teaches it.
+- ✅ Player health, defeat and clear flow, three-star result: trick shots per stage, result
+  panel, best stars saved (SaveService).
 - Hub screen (Play, side modes greyed out), pause menu.
 - First real art pass: peg figures, crates, stage set, curtains (own work).
-- Starter SFX and fonts from the approved asset list.
+- Starter SFX and fonts from the approved asset list (fonts in; SFX to do).
 
 ### Placeholders to replace in M1
 

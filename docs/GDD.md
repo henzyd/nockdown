@@ -68,6 +68,12 @@ Blunt (unlimited, big shove) plus five specials with a few uses that **refill ev
 stage**: Broadhead (damage), Hook-line (yank), Splitter (three-way), Tack (pin for 4 s),
 Spring (one bounce). Two arrowhead slots per stage.
 
+M1 numbers (`data/config/arrowheads.tres`): Blunt ×1 weight, ×1 bite, unlimited.
+Broadhead ×0.6 weight, ×2 bite, 3 uses per stage. A spent special falls back to Blunt.
+The selector is a column of buttons on the left edge (left thumb; the right two-thirds
+is for aiming), hidden when a stage carries only Blunt. Stage files can set which
+arrowheads they carry; new arrowheads are taught alone, like enemies (Broadhead: stage 5).
+
 ### 3.5 Enemies (launch)
 
 | Enemy | Behaviour (M1) |
@@ -84,7 +90,12 @@ first; never two new threats together.
 ### 3.6 Stages and stars
 
 3 to 5 enemies over 1 or 2 waves. Stars: clear · no hits taken · the stage's trick
-shot. A new mechanic every 5 stages; boss at stage 20 of each region.
+shot. A defeat earns none; stars add up across attempts (earn "no hits" on one try and
+the trick on another). Trick shots must be detectable, so each stage picks one of:
+knock down N enemies with one arrow · hit an archer mid wind-up · land a head, chest or
+leg hit on a given enemy type · clear in N arrows or fewer. The result panel names the
+trick under its star and marks first-earned stars "New!". Defeat shows the stage hint and
+"Try again" only. A new mechanic every 5 stages; boss at stage 20 of each region.
 
 ## 4. Gear
 

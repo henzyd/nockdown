@@ -37,7 +37,7 @@ nockdown/
 │   ├── config/combat.tres        shot, preview, focus and prop tunables
 │   └── stages/                   index.json + one JSON file per stage (§6)
 ├── src/
-│   ├── autoload/config.gd        loads data/config/*.tres
+│   ├── autoload/                 Config (data/config/*.tres), SaveService
 │   ├── boot/                     loading screen work (later)
 │   ├── gameplay/
 │   │   ├── model/                PURE logic: ShotModel, FocusMeter
@@ -46,7 +46,7 @@ nockdown/
 │   │   ├── controller/           input and stage flow (M1)
 │   │   └── stage.*               plays one stage file (main scene for now)
 │   ├── stages/                   StageData, StageCatalog, StageValidator, StageBuilder
-│   ├── meta/                     player state, economy, gear (pure, no Nodes)
+│   ├── meta/                     PlayerProgress; later economy, gear (pure, no Nodes)
 │   ├── ui/                       screens/, components/, theme/, shaders/
 │   ├── audio/                    sound bank and players
 │   └── platform/                 ads/, analytics/ facades
@@ -63,9 +63,10 @@ Keep this list short; anything else is a scene-local node.
 
 | Autoload | Script | Job |
 |---|---|---|
-| `Config` | `src/autoload/config.gd` | Loads `data/config/combat.tres` once for read-only use (`Config.combat.max_speed`) |
+| `Config` | `src/autoload/config.gd` | Loads `data/config/combat.tres` and `enemies.tres` once for read-only use (`Config.combat.max_speed`) |
+| `SaveService` | `src/autoload/save_service.gd` | Owns `PlayerProgress` (stars per stage) and keeps it in `user://save.json` (§8) |
 
-Planned when needed: `SaveService` (cloud-save-ready player state), `Audio`, `Haptics`,
+Planned when needed: `Audio`, `Haptics`,
 `Router` (screen navigation), following Sandveyor's versions.
 
 ---
@@ -109,18 +110,21 @@ bench, stage 1). `data/stages/index.json` lists the play order. Coordinates are 
   "statics": [ { "kind": "tabletop", "rect": [-200, 980, 2320, 60] } ],
   "props": [ { "type": "crate", "pos": [1180, 935] }, { "type": "iron_crate", "pos": [1420, 935] } ],
   "enemies": [ { "type": "peg", "pos": [1180, 744] } ],
-  "meta": { "hint": "Shove them off their perch", "trick": "Topple the crate tower with one arrow" }
+  "trick": { "type": "arrows_at_most", "count": 4, "text": "Clear with four arrows or fewer" },
+  "meta": { "hint": "Shove them off their perch" }
 }
 ```
 
 | Field | Meaning |
 |---|---|
+| `arrowheads` | Optional ids carried (Blunt is always added; at most 2 specials). Missing: the default loadout in `data/config/arrowheads.tres` |
 | `fall_y` | Anything below this line is out of the stage |
 | `player.bow` | Where arrows leave the bow; must be in the left third |
 | `statics[]` | Fixed surfaces: `kind` is `tabletop`, `perch` or `shelf`; `rect` is `[x, y, w, h]` from the top-left |
 | `props[]` | `crate` (breaks after `hits`, default `combat.crate_hits_to_break`) or `iron_crate` (never breaks). `pos` is the centre; optional `size` (default 110×90) |
 | `enemies[]` | `dummy`, `archer`, `shield` or `runner`. `pos` is the centre of the 48×110 capsule. Runners also need `patrol: [min_x, max_x]` |
-| `meta` | `hint` (one short line, shown in the HUD) and `trick` (the trick-shot star) |
+| `trick` | The trick-shot star: `type` is `multi_knock` (`count`), `windup_hit`, `zone_hit` (`zone`, optional `enemy`) or `arrows_at_most` (`count`); `text` is shown on the result panel. The validator checks it fits the stage |
+| `meta` | `hint` (one short line, shown in the HUD and on the defeat panel) |
 
 Loading: `StageCatalog.load_stage(id)` → `StageData` (parse errors collected, never a crash) →
 `StageValidator.validate()` → `StageBuilder.build()` adds the nodes. The validator checks the
@@ -146,7 +150,26 @@ Dev shortcut: `godot --path . -- --stage=w01_s003` opens a given stage.
 | `PegEnemy` | view | Physics figure; scores arrow hits; topple and fall rules. Base for `ArcherEnemy`, `ShieldEnemy`, `RunnerEnemy` |
 | `PlayerHurtbox` | view | `Area2D` on the drawn player that catches enemy arrows |
 | `EnemyConfig` | config | `data/config/enemies.tres`, loaded as `Config.enemies` |
+| `ArrowheadSpec`, `ArrowheadSet` | config | `data/config/arrowheads.tres` (`Config.arrowheads`): weight, bite, uses per stage, colour |
+| `Quiver` | model | Arrowheads carried into one stage, uses left, selection; a new Quiver per stage is the refill |
+| `ArrowheadBar`, `ArrowheadSlot` | UI | The selector column on the left edge |
 
 Collision layers (`PhysicsLayers`, named in project.godot): world, props, enemies,
 player arrows, enemy arrows, player. Enemy arrows skip enemies; player and enemy arrows
 collide (a clash). Crates count hits from player arrows only.
+
+---
+
+## 8. Results and saving
+
+At the end of a stage, `stage.gd` builds a `StageResult` (cleared, hits taken, trick
+done, arrows) from `PlayerHealth` and `TrickTracker`, records it in
+`SaveService.progress` (`PlayerProgress`, in `src/meta/`) and, 0.9 s later, shows
+`ResultPanel` (`src/ui/screens/`), built in code from `UiTokens` and `UiStyle`.
+
+`SaveService` (autoload) mirrors Sandveyor's: versioned JSON in `user://save.json`
+(`{ "version": 1, "stages": { id: { "stars": [clear, no_hits, trick], "attempts", "best_arrows" } } }`),
+atomic writes via a `.tmp` file, a flush at the end of any frame with changes and on app
+pause or close, and a corrupt or too-new file moved aside to `save.json.bad`. Headless runs
+keep progress in memory only.
+
