@@ -18,14 +18,16 @@ func _init(config: EnemyConfig) -> void:
 
 
 ## Advances by `delta` seconds of game time. GLINT marks the start of a
-## wind-up, SHOOT the moment to loose.
-func tick(delta: float, can_act: bool) -> Event:
+## wind-up, SHOOT the moment to loose. The scales stretch the wind-up and the
+## wait between shots (statuses such as Slowed: 1.6 means 60% longer).
+func tick(delta: float, can_act: bool, windup_scale := 1.0, cooldown_scale := 1.0) -> Event:
 	if not can_act:
 		if state == State.WINDING_UP:
 			state = State.WAITING
 			time_left = _config.archer_windup_sec
 		return Event.NONE
-	time_left -= delta
+	var scale := windup_scale if state == State.WINDING_UP else cooldown_scale
+	time_left -= delta / maxf(scale, 0.01)
 	if time_left > 0.0:
 		return Event.NONE
 	if state == State.WAITING:
@@ -35,6 +37,12 @@ func tick(delta: float, can_act: bool) -> Event:
 	state = State.WAITING
 	time_left = _config.archer_cooldown_sec
 	return Event.SHOOT
+
+
+## Pushes the next shot back (Flinching). Only delays a wait, never a wind-up in progress.
+func delay(seconds: float) -> void:
+	if state == State.WAITING and seconds > 0.0:
+		time_left += seconds
 
 
 ## 0..1 progress through the current wind-up (0 when not winding up).

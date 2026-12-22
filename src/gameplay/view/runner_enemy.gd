@@ -23,7 +23,7 @@ func _init(p_fall_y: float, p_config: EnemyConfig, p_patrol_min_x: float, p_patr
 func _physics_process(delta: float) -> void:
 	super(delta)
 	_stagger = maxf(0.0, _stagger - delta)
-	var walking := can_act() and _stagger == 0.0 and get_contact_count() > 0
+	var walking := can_act() and not statuses.blocks_walking() and _stagger == 0.0 and get_contact_count() > 0
 	lock_rotation = walking
 	if walking:
-		linear_velocity.x = patrol.step(global_position.x) * config.runner_speed
+		linear_velocity.x = patrol.step(global_position.x) * config.runner_speed * statuses.walk_scale()

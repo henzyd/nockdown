@@ -23,7 +23,10 @@ func bow_position() -> Vector2:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	match brain.tick(delta, can_act()):
+	var delay := statuses.take_shot_delay()
+	if delay > 0.0:
+		brain.delay(delay)  # Flinching
+	match brain.tick(delta, can_act(), statuses.windup_scale(), statuses.cooldown_scale()):
 		ArcherBrain.Event.GLINT:
 			Audio.play(&"glint")
 		ArcherBrain.Event.SHOOT:
@@ -43,7 +46,10 @@ func _loose() -> void:
 		velocity = ShotModel.solve_launch(origin, target, config.archer_shot_speed, gravity, true)
 	if velocity == Vector2.ZERO:
 		return  # out of reach this time; try again after the cooldown
-	velocity = velocity.rotated(rng.randf_range(-config.archer_aim_error_rad, config.archer_aim_error_rad))
+	var error := config.archer_aim_error_rad
+	if statuses.take_wild_shot():
+		error += Config.statuses.inked_error_rad  # Inked: this one flies wild
+	velocity = velocity.rotated(rng.randf_range(-error, error))
 	var arrow := Arrow.new(Config.combat.arrow_mass, 1.0, true)
 	arrow.position = origin
 	arrow.rotation = velocity.angle()
