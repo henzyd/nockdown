@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/config/combat_config.gd" id="1_combat"]
+
+[resource]
+script = ExtResource("1_combat")
+full_power_drag_ratio = 0.4
+min_drag_px = 24.0
+min_speed = 320.0
+max_speed = 1800.0
+power_exponent = 1.25
+arrow_gravity_scale = 1.0
+arrow_mass = 1.5
+crate_hits_to_break = 3
+preview_fraction = 0.25
+preview_flight_sec = 2.0
+preview_dots = 8
+focus_time_scale = 0.3
+focus_capacity_sec = 3.0
+focus_refill_delay_sec = 1.0
+focus_refill_rate = 1.0
