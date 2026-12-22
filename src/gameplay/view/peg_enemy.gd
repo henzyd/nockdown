@@ -28,6 +28,8 @@ var has_shield := false
 ## Stage-file enemy type (dummy, archer, shield, runner); set by StageBuilder.
 var kind := "dummy"
 var health: EnemyHealth
+## Lasting effects of special arrows (docs/ARROWHEADS.md, Statuses).
+var statuses: StatusEffects
 var config: EnemyConfig
 var _toppled_for := 0.0
 var _flash := 0.0
@@ -39,6 +41,7 @@ func _init(p_fall_y := 1200.0, p_max_health := 3.0, p_config: EnemyConfig = null
 	fall_y = p_fall_y
 	config = p_config if p_config != null else EnemyConfig.new()
 	health = EnemyHealth.new(p_max_health)
+	statuses = StatusEffects.new(Config.statuses)
 	mass = 1.0
 	collision_layer = PhysicsLayers.ENEMIES
 	collision_mask = PhysicsLayers.ENEMY_MASK
@@ -72,12 +75,13 @@ func is_upright() -> bool:
 
 ## Standing, awake and in the fight: allowed to shoot or walk.
 func can_act() -> bool:
-	return active and not is_down and not health.is_stunned() and is_upright()
+	return active and not is_down and not health.is_stunned() and is_upright() and not statuses.blocks_shooting()
 
 
 func _physics_process(delta: float) -> void:
 	_flash = maxf(0.0, _flash - delta)
 	health.tick(delta)
+	_tick_statuses(delta)
 	_update_art()
 	if is_down:
 		return
@@ -101,7 +105,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 	arrow.spent = true
 	var zone := HitZones.zone_for(to_local(arrow.tip_position()), has_shield)
-	var damage := health.hit(zone, arrow.last_velocity.length(), config, arrow.bite)
+	var damage := health.hit(zone, arrow.last_velocity.length(), config, arrow.bite * statuses.damage_taken_scale())
 	if zone == HitZones.Zone.CHEST:
 		apply_central_impulse(arrow.last_velocity * arrow.mass * config.chest_shove_bonus)
 	_flash = 0.15
@@ -109,6 +113,40 @@ func _on_body_entered(body: Node) -> void:
 	hit_taken.emit(self, zone, damage, arrow.arrowhead_id)
 	if health.is_defeated():
 		_go_down()
+
+
+## Gives this figure a status (from a special arrow). Seconds 0 = until used up
+## or for the rest of the stage.
+func add_status(id: StringName, seconds: float) -> void:
+	if is_down:
+		return
+	statuses.apply(id, seconds)
+	match id:
+		&"stunned":
+			health.stun_left = maxf(health.stun_left, seconds)
+		&"pinned":
+			freeze = true  # held fast: can't be shoved off
+		&"lifted":
+			gravity_scale = Config.statuses.lifted_gravity_scale
+		&"disarmed":
+			has_shield = false
+			if art and art.layer("shield"):
+				art.layer("shield").visible = false
+
+
+func _tick_statuses(delta: float) -> void:
+	statuses.tick(delta)
+	if freeze and not statuses.has(&"pinned"):
+		freeze = false
+	if statuses.has(&"lifted"):
+		linear_velocity.y = maxf(linear_velocity.y, -Config.statuses.lifted_max_rise)
+		angular_velocity *= 0.9  # it hangs from the balloon rather than tumbling
+	elif gravity_scale < 0.0:
+		gravity_scale = 1.0  # the balloon pops: it drops where it drifted
+		Audio.play(&"balloon_pop")
+	if art:
+		art.scale.y = statuses.height_scale()
+		art.position.y = HEIGHT / 2.0
 
 
 func _hit_effects(zone: HitZones.Zone, arrow: Arrow) -> void:
@@ -150,6 +188,7 @@ func _draw_overlay() -> void:
 		var y := top - 26.0  # above the stun stars
 		_overlay.draw_rect(Rect2(-26, y, 52, 6), Color(INK, 0.25))
 		_overlay.draw_rect(Rect2(-26, y, 52 * health.ratio(), 6), BODY)
+	StatusDraw.draw(_overlay, statuses, top, HEIGHT / 2.0, Time.get_ticks_msec() / 1000.0)
 	if health.is_stunned():
 		var t := Time.get_ticks_msec() / 200.0
 		for i in 3:
