@@ -17,6 +17,7 @@ unsafe paths, and only then copied here. Hashes of the original downloads are in
 | File | Asset | Author | Source | Licence | Added |
 |---|---|---|---|---|---|
 | `assets/fonts/bricolage_grotesque_variable.ttf` (from `BricolageGrotesque[opsz,wdth,wght].ttf`) | Bricolage Grotesque, variable | The Bricolage Grotesque Project Authors | [github.com/google/fonts/tree/main/ofl/bricolagegrotesque](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) | SIL OFL 1.1, text in `assets/fonts/OFL_bricolage_grotesque.txt` | 2026-12-22 |
+| `assets/fonts/inter_variable.ttf`, `inter_italic_variable.ttf` (from `Inter[opsz,wght].ttf`, `Inter-Italic[opsz,wght].ttf`) | Inter, variable | The Inter Project Authors | [github.com/google/fonts/tree/main/ofl/inter](https://github.com/google/fonts/tree/main/ofl/inter) | SIL OFL 1.1, text in `assets/fonts/OFL_inter.txt` | 2026-12-22 |
 
 ## Audio
 
