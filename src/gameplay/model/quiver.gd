@@ -13,7 +13,8 @@ var _uses := {}
 
 
 ## `ids` in slot order; unknown ids are skipped. Blunt is always slot 0.
-func _init(ids: Array[StringName], arrowheads: ArrowheadSet) -> void:
+## `extra_uses` is added to every special's uses (the quiver upgrade).
+func _init(ids: Array[StringName], arrowheads: ArrowheadSet, extra_uses := 0) -> void:
 	var blunt := arrowheads.find(&"blunt")
 	if blunt != null:
 		slots.append(blunt)
@@ -25,7 +26,7 @@ func _init(ids: Array[StringName], arrowheads: ArrowheadSet) -> void:
 			break
 		slots.append(spec)
 		if not spec.is_unlimited():
-			_uses[spec.id] = spec.uses_per_stage
+			_uses[spec.id] = spec.uses_per_stage + extra_uses
 
 
 func current() -> ArrowheadSpec:

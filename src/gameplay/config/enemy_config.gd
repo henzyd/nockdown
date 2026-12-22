@@ -41,4 +41,4 @@ extends Resource
 @export_group("Player")
 @export var player_health: int = 3
 ## Health lost per enemy arrow that reaches the player.
-@export var enemy_arrow_damage: int = 1
+@export var enemy_arrow_damage: float = 1.0

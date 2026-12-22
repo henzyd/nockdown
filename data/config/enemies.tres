@@ -22,4 +22,4 @@ archer_shot_speed = 1150.0
 archer_aim_error_rad = 0.04
 runner_speed = 110.0
 player_health = 3
-enemy_arrow_damage = 1
+enemy_arrow_damage = 1.0
