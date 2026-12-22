@@ -1,0 +1,34 @@
+# Credits and third-party assets
+
+Every third-party asset in the game is listed here with its source and licence
+(CLAUDE.md). Assets made for Nockdown are listed too, so their origin is clear.
+
+Rules: CC0 first; CC-BY and SIL OFL allowed with the credit recorded here; MIT for code.
+Keep a copy of each licence in `assets/licenses/` and next to the files. Check the
+licence on the asset's own page at download time and record the date.
+
+## Fonts
+
+| File | Asset | Author | Source | Licence | Added |
+|---|---|---|---|---|---|
+
+## Audio
+
+| Folder | Pack (version) | Author | Source | Licence | Files | Planned use | Added |
+|---|---|---|---|---|---|---|---|
+
+## Sprites, textures and UI
+
+| Folder | Pack | Author | Source | Licence | Planned use | Added |
+|---|---|---|---|---|---|---|
+
+## Code add-ons
+
+| Folder | Add-on | Author | Source | Licence | Added |
+|---|---|---|---|---|---|
+| `addons/gut/` | GUT (Godot Unit Test) | bitwes and contributors | [github.com/bitwes/Gut](https://github.com/bitwes/Gut) | MIT, full text in `addons/gut/LICENSE.md` | 2026-12-22 |
+
+## Original work
+
+- `icon.svg`: drawn for Nockdown.
+- Greybox shapes in `src/gameplay/view/*.gd` (crates, pegs, arrows): drawn in code for Nockdown.
