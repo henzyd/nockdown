@@ -38,6 +38,7 @@ scanned clean, but it's a .7z archive and not unpacked yet).
 
 | Folder | Pack | Author | Source | Licence | Planned use | Added |
 |---|---|---|---|---|---|---|
+| `assets/sprites/kenney_shape_characters/` | Shape Characters (1.0) | Kenney | [opengameart.org/content/shape-characters](https://opengameart.org/content/shape-characters) (Kenney's own mirror) | CC0 1.0, `License.txt` included | Placeholder characters until the peg figures exist. Kept PNG, spritesheets and SVG overview; dropped a Flash `.swf` preview and `.url` shortcuts | 2026-12-22 |
 
 ## Code add-ons
 
