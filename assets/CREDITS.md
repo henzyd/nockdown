@@ -27,6 +27,7 @@ came from.
 
 | File or folder | Pack | Author | Library path | Source | Licence | Added |
 |---|---|---|---|---|---|---|
+| `assets/audio/sfx/tinysized_sfx/` (9 files) | Fantasy Sound Effects (Tinysized SFX) | Vehicle | `opengameart/tinysized-sfx_vehicle/` | [opengameart.org/content/fantasy-sound-effects-tinysized-sfx](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | CC0 1.0 | 2026-12-22 |
 
 ## Sprites, textures and UI
 
