@@ -7,7 +7,7 @@ extends RefCounted
 const MAX_ENEMIES := 5  # docs/GDD.md §3.6: 3 to 5 per stage (early tutorials may have fewer)
 ## Enemies and props must start on screen at the narrowest aspect (16:9).
 const SCREEN := Rect2(0, 0, 1920, 1080)
-## The bow sits in the left third; touches there don't draw (sandbox input rule).
+## The bow sits in the left third, so targets are ahead of it.
 const BOW_MAX_X := 640.0
 ## Enemies need some distance from the bow to be worth aiming at.
 const MIN_ENEMY_DISTANCE_X := 300.0
@@ -76,6 +76,23 @@ static func _check_enemies(stage: StageData, errors: PackedStringArray) -> void:
 			errors.append("%s: must be at least %d px right of the bow" % [field, MIN_ENEMY_DISTANCE_X])
 		if stage.enemies[i].type == "runner":
 			_check_patrol(stage, stage.enemies[i], field, errors)
+		if stage.enemies[i].type == "archer" and not archer_in_range(stage, pos):
+			errors.append("%s: too far for its arrows to reach the player (max about %d px)" % [field, archer_range()])
+
+
+## Whether an archer at `pos` can reach the player at its shot speed (it
+## aims from its bow, a little in front of and above its centre).
+static func archer_in_range(stage: StageData, pos: Vector2) -> bool:
+	var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+	var origin := pos + Vector2(-34, -20)
+	var target := PlayerHurtbox.target_for(stage.bow)
+	return ShotModel.solve_launch(origin, target, Config.enemies.archer_shot_speed, gravity) != Vector2.ZERO
+
+
+## The farthest an archer can shoot on level ground, for messages.
+static func archer_range() -> int:
+	var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+	return int(pow(Config.enemies.archer_shot_speed, 2) / gravity)
 
 
 ## A runner's patrol must contain its start, stay on screen and keep its distance from the bow.

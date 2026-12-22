@@ -104,3 +104,12 @@ func test_trick_arrowhead_must_be_carried() -> void:
 	data.enemies[0].type = "dummy"
 	data.trick = {"type": "zone_hit", "zone": "head", "arrowhead": "broadhead", "text": "x"}
 	assert_string_contains(_errors_for(data), "isn't carried")
+
+
+func test_archer_must_be_in_range() -> void:
+	var data := StageFactory.valid_dict()
+	data.enemies[1] = {"type": "archer", "pos": [1900, 924]}
+	data.props.remove_at(1)  # make room
+	assert_string_contains(_errors_for(data), "too far for its arrows")
+	data.enemies[1] = {"type": "archer", "pos": [1500, 924]}
+	assert_eq(_errors_for(data), "")
