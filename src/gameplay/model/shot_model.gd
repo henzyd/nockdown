@@ -29,14 +29,16 @@ static func position_at(origin: Vector2, velocity: Vector2, gravity: float, t: f
 	return origin + velocity * t + Vector2(0.0, 0.5 * gravity * t * t)
 
 
-## Dots for the aim preview: only the first `preview_fraction` of the flight.
-static func preview_points(origin: Vector2, velocity: Vector2, gravity: float, config: CombatConfig) -> PackedVector2Array:
+## Dots for the aim preview: only the first `preview_fraction` of the flight,
+## or all of it when `full` (the Feather arrowhead), with three times the dots.
+static func preview_points(origin: Vector2, velocity: Vector2, gravity: float, config: CombatConfig, full := false) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	if velocity == Vector2.ZERO or config.preview_dots <= 0:
 		return points
-	var shown_sec := config.preview_flight_sec * config.preview_fraction
-	for i in config.preview_dots:
-		var t := shown_sec * float(i + 1) / float(config.preview_dots)
+	var shown_sec := config.preview_flight_sec * (1.0 if full else config.preview_fraction)
+	var dots := config.preview_dots * (3 if full else 1)
+	for i in dots:
+		var t := shown_sec * float(i + 1) / float(dots)
 		points.append(position_at(origin, velocity, gravity, t))
 	return points
 
