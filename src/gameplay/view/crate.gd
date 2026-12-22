@@ -30,11 +30,13 @@ func _init(p_size := Vector2(110, 90), p_mass := 2.0, p_hits_to_break := 3) -> v
 	physics_material_override.friction = 0.8
 	contact_monitor = true
 	max_contacts_reported = 4
+	collision_layer = PhysicsLayers.PROPS
+	collision_mask = PhysicsLayers.PROP_MASK
 	body_entered.connect(_on_body_entered)
 
 
 func _on_body_entered(body: Node) -> void:
-	if body is Arrow and hits_to_break > 0:
+	if body is Arrow and not (body as Arrow).from_enemy and hits_to_break > 0:
 		hits += 1
 		queue_redraw()
 		if hits >= hits_to_break:
