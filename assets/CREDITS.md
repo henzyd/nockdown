@@ -39,6 +39,7 @@ came from.
 
 | File or folder | Pack | Author | Library path | Source | Licence | Added |
 |---|---|---|---|---|---|---|
+| `assets/textures/particles/` (dirt, smoke, spark, star; scaled to 128 px) | Particle Pack | Kenney | `kenney/particle-pack/` | [kenney.nl/assets/particle-pack](https://kenney.nl/assets/particle-pack) | CC0 1.0 | 2026-12-22 |
 
 ## Code add-ons
 
