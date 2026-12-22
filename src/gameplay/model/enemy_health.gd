@@ -14,15 +14,16 @@ func _init(p_max_health: float) -> void:
 
 
 ## Applies one arrow hit. Returns the damage dealt (0 for a shield block or a
-## slow arrow). Leg hits stun even when they deal no damage.
-func hit(zone: HitZones.Zone, impact_speed: float, config: EnemyConfig) -> float:
+## slow arrow). Leg hits stun even when they deal no damage. `bite` is the
+## arrowhead's damage multiplier (Blunt 1).
+func hit(zone: HitZones.Zone, impact_speed: float, config: EnemyConfig, bite := 1.0) -> float:
 	if is_defeated():
 		return 0.0
 	if zone == HitZones.Zone.LEGS:
 		stun_left = maxf(stun_left, config.legs_stun_sec)
 	if impact_speed < config.min_damage_speed:
 		return 0.0
-	var damage := config.arrow_bite * HitZones.damage_multiplier(zone, config)
+	var damage := config.arrow_bite * bite * HitZones.damage_multiplier(zone, config)
 	health = maxf(0.0, health - damage)
 	return damage
 
