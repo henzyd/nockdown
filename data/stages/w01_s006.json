@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "w01_s006",
+  "name": "Mind the base",
+  "region": "workshop",
+  "fall_y": 1150,
+  "arrowheads": ["blunt", "broadhead"],
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] }
+  ],
+  "props": [
+    { "type": "crate", "pos": [1250, 935] },
+    { "type": "crate", "pos": [1250, 845] },
+    { "type": "crate", "pos": [1250, 755] }
+  ],
+  "enemies": [
+    { "type": "archer", "pos": [1250, 654] },
+    { "type": "shield", "pos": [1430, 924] }
+  ],
+  "trick": {
+    "type": "multi_knock",
+    "count": 2,
+    "text": "Bring both down with one arrow"
+  },
+  "meta": {
+    "hint": "Shoot the bottom crate, not the archer"
+  }
+}
