@@ -40,8 +40,12 @@ func _on_body_entered(body: Node) -> void:
 		hits += 1
 		queue_redraw()
 		if hits >= hits_to_break:
+			Audio.play(&"crate_break")
+			Fx.crate_burst(get_parent(), global_position)
 			broken.emit(self)
 			queue_free()
+		else:
+			Audio.play(&"crate_crack")
 
 
 func _draw() -> void:

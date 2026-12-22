@@ -66,9 +66,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	# Hitting the world or a prop uses the arrow up; enemies mark it themselves.
-	if not body is PegEnemy:
-		spent = true
+	# Hitting the world or a prop uses the arrow up; enemies mark it themselves
+	# (and play their own hit).
+	if body is PegEnemy or spent:
+		return
+	spent = true
+	if body is Surface or body is Crate:
+		Audio.play(&"hit_wood")
+		Fx.splinters(get_parent(), tip_position(), last_velocity, Fx.MAPLE, 6)
 
 
 func _draw() -> void:
