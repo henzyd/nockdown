@@ -21,6 +21,7 @@ came from.
 | File | Asset | Author | Library path | Source | Licence | Added |
 |---|---|---|---|---|---|---|
 | `assets/fonts/bricolage_grotesque_variable.ttf` | Bricolage Grotesque, variable | The Bricolage Grotesque Project Authors | `google-fonts/bricolage-grotesque/` | [github.com/google/fonts/tree/main/ofl/bricolagegrotesque](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) | SIL OFL 1.1, `assets/licenses/OFL_bricolage_grotesque.txt` | 2026-12-22 |
+| `assets/fonts/inter_variable.ttf` | Inter, variable | The Inter Project Authors | `google-fonts/inter/` | [github.com/google/fonts/tree/main/ofl/inter](https://github.com/google/fonts/tree/main/ofl/inter) | SIL OFL 1.1, `assets/licenses/OFL_inter.txt` | 2026-12-22 |
 
 ## Audio
 
