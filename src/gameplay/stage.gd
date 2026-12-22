@@ -3,17 +3,24 @@ extends Node2D
 ## aim, focus slows time, arrows shove and hurt enemies, archers shoot back
 ## (docs/GDD.md §3). When it ends, the result panel shows the stars
 ## (clear · no hits · trick shot) and offers the next stage or a retry.
-# PLACEHOLDER: the player is a drawing, not a body; HUD is drawn in code until
+# The player is a static PegFigureArt (not a body) standing on the perch; it turns
+# its bow toward the aim while drawing. PLACEHOLDER: HUD is drawn in code until
 # the UI screens land (docs/ROADMAP.md M1).
 
 enum Outcome { PLAYING, CLEARED, DEFEATED }
 
 const PAPER := Color("#F3ECDF")
 const INK := Color("#1E2230")
-const RED := Color("#C8401F")
-const WALNUT := Color("#6B4226")
 const TEAL := Color("#17706E")
 const BRASS := Color("#D9A441")
+
+## Where the player's feet are, relative to the bow centre (`stage.bow`): the bow
+## is held 60 px above the perch top (the perch is 160 px tall, tops at y 820).
+const PLAYER_FEET_OFFSET := Vector2(-26, 60)
+## The bow arm turns at most this far (radians) toward the aim.
+const MAX_BOW_TURN := 0.9
+## Flash tint when an enemy arrow hits the player.
+const HURT_TINT := Color(1.6, 0.8, 0.75)
 
 ## Seconds (real time) between the stage ending and the result panel, so
 ## the last topple is seen.
@@ -34,6 +41,7 @@ var quiver: Quiver
 var arrowhead_bar: ArrowheadBar
 var result: StageResult
 var result_panel: ResultPanel
+var player_art: PegFigureArt
 var _meter: FocusMeter
 var _drawing := false
 var _drag_start := Vector2.ZERO
@@ -64,6 +72,11 @@ func _ready() -> void:
 	for enemy in enemies:
 		enemy.knocked_down.connect(_on_enemy_down)
 		enemy.hit_taken.connect(_on_enemy_hit)
+	player_art = PegFigureArt.new("player")
+	player_art.position = stage.bow + PLAYER_FEET_OFFSET
+	player_art.z_index = -1  # behind the aim dots and the HUD drawn by this node
+	add_child(player_art)
+	Audio.play_music(&"music_workshop")
 	var hurtbox := PlayerHurtbox.new(stage.bow)
 	hurtbox.struck.connect(_on_player_struck)
 	add_child(hurtbox)
@@ -98,7 +111,21 @@ func _process(_delta: float) -> void:
 	_last_ticks = now
 	_hurt_flash = maxf(0.0, _hurt_flash - real_dt)
 	Engine.time_scale = _meter.tick(real_dt, _drawing)
+	_update_player_art()
 	queue_redraw()
+
+
+func _update_player_art() -> void:
+	if player_art == null:
+		return
+	player_art.set_flash(_hurt_flash > 0.0, HURT_TINT)
+	player_art.set_windup(1.0 if _drawing else 0.0)
+	var turn := 0.0
+	if _drawing:
+		var v := ShotModel.launch_velocity(_drag_now - _drag_start, get_viewport_rect().size.x, Config.combat)
+		if v != Vector2.ZERO:
+			turn = clampf(v.angle(), -MAX_BOW_TURN, MAX_BOW_TURN)
+	player_art.set_aim(turn)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -110,6 +137,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			# Anywhere on screen starts a draw; on-screen buttons (arrowhead
 			# selector, result panel) take their own touches first.
 			_drawing = true
+			Audio.play(&"draw")
 			_drag_start = touch.position
 			_drag_now = touch.position
 		elif _drawing:
@@ -129,6 +157,7 @@ func _loose(drag: Vector2) -> void:
 	arrow.rotation = velocity.angle()
 	arrow.linear_velocity = velocity
 	add_child(arrow)
+	Audio.play(&"loose")
 	_arrows_loosed += 1
 	trick.arrow_loosed()
 
@@ -148,6 +177,8 @@ func _on_enemy_hit(enemy: PegEnemy, zone: HitZones.Zone, _damage: float, arrowhe
 func _on_player_struck(arrow: Arrow) -> void:
 	if outcome != Outcome.PLAYING:
 		return
+	Audio.play(&"player_hurt")
+	Fx.splinters(self, arrow.tip_position(), arrow.last_velocity, TEAL)
 	arrow.queue_free()
 	_hurt_flash = 0.3
 	player.take_hit(Config.enemies.enemy_arrow_damage)
@@ -165,6 +196,7 @@ func _end(ending: Outcome) -> void:
 		trick.stage_cleared()
 	result = StageResult.new(stage_id, ending == Outcome.CLEARED, player.hits_taken, trick.done, _arrows_loosed)
 	var first_stars := SaveService.progress.record(result)
+	Audio.play(&"clear" if ending == Outcome.CLEARED else &"defeat")
 	await get_tree().create_timer(RESULT_DELAY_SEC, true, false, true).timeout
 	if not is_inside_tree():
 		return
@@ -184,14 +216,8 @@ func _draw() -> void:
 		return
 	var size := get_viewport_rect().size
 	var bow := stage.bow
-	# Player peg (static stand-in).
-	var body_color := TEAL.lerp(RED, 0.6) if _hurt_flash > 0.0 else TEAL
-	draw_circle(bow + Vector2(-30, -40), 20.0, Color("#E8C49A"))
-	draw_rect(Rect2(bow + Vector2(-52, -18), Vector2(44, 78)), body_color)
-	draw_arc(bow, 46.0, -1.2, 1.2, 16, WALNUT, 6.0)
 	if _drawing:
 		var drag := _drag_now - _drag_start
-		draw_line(_drag_start, _drag_now, Color(INK, 0.35), 4.0)
 		var v := ShotModel.launch_velocity(drag, size.x, Config.combat)
 		var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity") * Config.combat.arrow_gravity_scale
 		for p in ShotModel.preview_points(bow, v, gravity, Config.combat):
