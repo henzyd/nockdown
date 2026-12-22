@@ -32,21 +32,26 @@ func refresh(p_uses: int, p_selected: bool) -> void:
 
 func _draw() -> void:
 	var ink := UiTokens.INK if not disabled else Color(UiTokens.INK, 0.3)
-	var head := spec.head_color if not disabled else Color(spec.head_color, 0.3)
-	# Arrow icon, pointing right, below the uses badge.
-	var c := Vector2(size.x / 2.0 - 6, 54)
-	var dir := Vector2.RIGHT
-	draw_line(c - dir * 30, c + dir * 14, UiTokens.WALNUT if not disabled else ink, 5.0)
-	var tip := c + dir * 30
-	var side := dir.orthogonal() * 10
-	var base := c + dir * 12
-	if spec.id == &"broadhead":
-		draw_colored_polygon(PackedVector2Array([tip, base + side * 1.3, base - dir * 5, base - side * 1.3]), head)
-	else:
-		draw_circle(c + dir * 20, 10.0, head)  # a blunt knob
+	draw_icon(self, Vector2(size.x / 2.0 - 6, 54), spec, disabled)
 	var font := UiStyle.font(UiTokens.UI_FONT, 700)
 	draw_string(font, Vector2(0, 96), spec.display_name, HORIZONTAL_ALIGNMENT_CENTER, size.x, 17, ink)
 	var badge := "∞" if uses < 0 else str(uses)
 	var badge_pos := Vector2(size.x - 22, 22)
 	draw_circle(badge_pos, 15.0, UiTokens.BRASS if uses != 0 else Color(UiTokens.INK, 0.15))
 	draw_string(font, badge_pos + Vector2(-15, 7), badge, HORIZONTAL_ALIGNMENT_CENTER, 30, 20, UiTokens.INK)
+
+
+## The arrow icon, pointing right, centred on `c`: a shaft and the head in its colour.
+## Shared with the loadout picker's tiles.
+static func draw_icon(canvas: CanvasItem, c: Vector2, head_spec: ArrowheadSpec, dim := false) -> void:
+	var ink := UiTokens.INK if not dim else Color(UiTokens.INK, 0.3)
+	var head := head_spec.head_color if not dim else Color(head_spec.head_color, 0.3)
+	var dir := Vector2.RIGHT
+	canvas.draw_line(c - dir * 30, c + dir * 14, UiTokens.WALNUT if not dim else ink, 5.0)
+	var tip := c + dir * 30
+	var side := dir.orthogonal() * 10
+	var base := c + dir * 12
+	if head_spec.id == &"broadhead":
+		canvas.draw_colored_polygon(PackedVector2Array([tip, base + side * 1.3, base - dir * 5, base - side * 1.3]), head)
+	else:
+		canvas.draw_circle(c + dir * 20, 10.0, head)  # a blunt knob
