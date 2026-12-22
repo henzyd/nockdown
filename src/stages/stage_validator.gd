@@ -30,6 +30,7 @@ static func validate(stage: StageData) -> PackedStringArray:
 	_check_props(stage, errors)
 	_check_enemies(stage, errors)
 	_check_trick(stage, errors)
+	_check_arrowheads(stage, errors)
 	if errors.is_empty():
 		_check_overlaps(stage, errors)
 	return errors
@@ -94,6 +95,17 @@ static func _check_on_screen(stage: StageData, pos: Vector2, field: String, erro
 		errors.append("%s.pos: %s must be on screen and above fall_y" % [field, pos])
 
 
+static func _check_arrowheads(stage: StageData, errors: PackedStringArray) -> void:
+	var specials := 0
+	for id in stage.arrowheads:
+		if not Config.arrowheads.has(id):
+			errors.append("arrowheads: unknown arrowhead '%s'" % id)
+		elif id != &"blunt":
+			specials += 1
+	if specials > ArrowheadSet.MAX_SPECIALS:
+		errors.append("arrowheads: at most %d specials" % ArrowheadSet.MAX_SPECIALS)
+
+
 ## The trick must be a known type the stage can actually produce.
 static func _check_trick(stage: StageData, errors: PackedStringArray) -> void:
 	if stage.trick.is_empty():
@@ -110,6 +122,10 @@ static func _check_trick(stage: StageData, errors: PackedStringArray) -> void:
 		"zone_hit":
 			if stage.trick.has("enemy") and not types.has(str(stage.trick.enemy)):
 				errors.append("trick.enemy: no '%s' in the stage" % stage.trick.enemy)
+			if stage.trick.has("arrowhead"):
+				var carried := stage.arrowheads if not stage.arrowheads.is_empty() else Config.arrowheads.default_loadout
+				if not carried.has(StringName(str(stage.trick.arrowhead))):
+					errors.append("trick.arrowhead: '%s' isn't carried in this stage" % stage.trick.arrowhead)
 		"multi_knock":
 			if int(stage.trick.count) > stage.enemies.size():
 				errors.append("trick.count: more than the stage's enemies")

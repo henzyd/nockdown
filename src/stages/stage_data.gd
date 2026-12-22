@@ -30,6 +30,9 @@ var props: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 ## The trick-shot star: { "type": ..., "text": ..., ... } (see TrickTracker).
 var trick: Dictionary = {}
+## Arrowhead ids carried into this stage (Blunt is always added). Empty: the
+## default loadout from data/config/arrowheads.tres.
+var arrowheads: Array[StringName] = []
 ## Free-form: "hint" (one short line shown in the HUD).
 var meta: Dictionary = {}
 var parse_errors: PackedStringArray = PackedStringArray()
@@ -71,6 +74,9 @@ func _parse(data: Dictionary) -> void:
 		_parse_prop(item.value, item.field)
 	for item in _array(data.get("enemies"), "enemies"):
 		_parse_enemy(item.value, item.field)
+	if data.has("arrowheads"):
+		for item in _array(data.get("arrowheads"), "arrowheads"):
+			arrowheads.append(StringName(str(item.value)))
 	var raw_trick: Variant = data.get("trick")
 	if raw_trick is Dictionary:
 		trick = raw_trick

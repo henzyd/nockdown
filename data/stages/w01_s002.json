@@ -4,6 +4,7 @@
   "name": "Glint and loose",
   "region": "workshop",
   "fall_y": 1150,
+  "arrowheads": ["blunt"],
   "player": { "bow": [300, 760] },
   "statics": [
     { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },

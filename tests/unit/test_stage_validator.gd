@@ -91,3 +91,16 @@ func test_trick_is_required() -> void:
 	data.erase("trick")
 	assert_string_contains(_errors_for(data), "trick: expected an object")
 
+
+func test_arrowheads_must_be_known() -> void:
+	var data := StageFactory.valid_dict()
+	data["arrowheads"] = ["blunt", "laser"]
+	assert_string_contains(_errors_for(data), "unknown arrowhead 'laser'")
+
+
+func test_trick_arrowhead_must_be_carried() -> void:
+	var data := StageFactory.valid_dict()
+	data["arrowheads"] = ["blunt"]
+	data.enemies[0].type = "dummy"
+	data.trick = {"type": "zone_hit", "zone": "head", "arrowhead": "broadhead", "text": "x"}
+	assert_string_contains(_errors_for(data), "isn't carried")
