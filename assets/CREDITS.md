@@ -21,8 +21,11 @@ unsafe paths, and only then copied here. Hashes of the original downloads are in
 
 ## Audio
 
+WAV and MP3 sources were converted to Ogg Vorbis (oggenc, quality 5); file names kept.
+
 | Folder | Pack (version) | Author | Source | Licence | Files | Planned use | Added |
 |---|---|---|---|---|---|---|---|
+| `assets/audio/sfx/tinysized_sfx/` | Fantasy Sound Effects (Tinysized SFX) | Vehicle (vehiclemusic.eu) | [opengameart.org/content/fantasy-sound-effects-tinysized-sfx](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | CC0 1.0 (page and included `readme.txt`) | 96 | Arrow, quiver, wood, whoosh and coin sounds | 2026-12-22 |
 
 ## Sprites, textures and UI
 
