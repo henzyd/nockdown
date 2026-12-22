@@ -1,7 +1,8 @@
 extends Node2D
 ## One playable stage, built from a stage file in data/stages/: drag back to
 ## aim, focus slows time, arrows shove and hurt enemies, archers shoot back
-## (docs/GDD.md §3). Clear → tap for the next stage; defeat → tap to retry.
+## (docs/GDD.md §3). When it ends, the result panel shows the stars
+## (clear · no hits · trick shot) and offers the next stage or a retry.
 # PLACEHOLDER: the player is a drawing, not a body; HUD is drawn in code until
 # the UI screens land (docs/ROADMAP.md M1).
 
@@ -14,7 +15,11 @@ const WALNUT := Color("#6B4226")
 const TEAL := Color("#17706E")
 const BRASS := Color("#D9A441")
 
-## The stage the next reload opens (set when a stage is cleared).
+## Seconds (real time) between the stage ending and the result panel, so
+## the last topple is seen.
+const RESULT_DELAY_SEC := 0.9
+
+## The stage the next reload opens (set from the result panel).
 static var queued_stage_id := ""
 
 ## Stage to load; empty means the queued stage, else the first in data/stages/index.json.
@@ -24,6 +29,11 @@ var stage: StageData
 var player: PlayerHealth
 var outcome := Outcome.PLAYING
 var enemies: Array[PegEnemy] = []
+var trick: TrickTracker
+var quiver: Quiver
+var arrowhead_bar: ArrowheadBar
+var result: StageResult
+var result_panel: ResultPanel
 var _meter: FocusMeter
 var _drawing := false
 var _drag_start := Vector2.ZERO
@@ -45,9 +55,15 @@ func _ready() -> void:
 	if not errors.is_empty():
 		push_error("Stage '%s' is invalid:\n%s" % [stage_id, "\n".join(errors)])
 		return
+	trick = TrickTracker.new(stage.trick)
+	var loadout := stage.arrowheads if not stage.arrowheads.is_empty() else Config.arrowheads.default_loadout
+	quiver = Quiver.new(loadout, Config.arrowheads)
+	arrowhead_bar = ArrowheadBar.new(quiver)
+	add_child(arrowhead_bar)
 	enemies = StageBuilder.build(stage, self, Config.combat, Config.enemies)
 	for enemy in enemies:
 		enemy.knocked_down.connect(_on_enemy_down)
+		enemy.hit_taken.connect(_on_enemy_hit)
 	var hurtbox := PlayerHurtbox.new(stage.bow)
 	hurtbox.struck.connect(_on_player_struck)
 	add_child(hurtbox)
@@ -90,8 +106,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
 			if outcome != Outcome.PLAYING:
-				queued_stage_id = next_stage_id() if outcome == Outcome.CLEARED else stage_id
-				get_tree().reload_current_scene()
 				return
 			if touch.position.x > get_viewport_rect().size.x / 3.0:
 				_drawing = true
@@ -109,17 +123,25 @@ func _loose(drag: Vector2) -> void:
 	if velocity == Vector2.ZERO or outcome != Outcome.PLAYING:
 		return
 	var arrow := Arrow.new(Config.combat.arrow_mass, Config.combat.arrow_gravity_scale)
+	arrow.set_arrowhead(quiver.take())
 	arrow.position = stage.bow
 	arrow.rotation = velocity.angle()
 	arrow.linear_velocity = velocity
 	add_child(arrow)
 	_arrows_loosed += 1
+	trick.arrow_loosed()
 
 
 func _on_enemy_down(_enemy: PegEnemy) -> void:
 	_enemies_down += 1
+	trick.enemy_down()
 	if _enemies_down == enemies.size() and outcome == Outcome.PLAYING:
 		_end(Outcome.CLEARED)
+
+
+func _on_enemy_hit(enemy: PegEnemy, zone: HitZones.Zone, _damage: float, arrowhead_id: StringName) -> void:
+	var winding_up := enemy is ArcherEnemy and (enemy as ArcherEnemy).brain.state == ArcherBrain.State.WINDING_UP
+	trick.enemy_hit(enemy.kind, zone, winding_up, arrowhead_id)
 
 
 func _on_player_struck(arrow: Arrow) -> void:
@@ -130,13 +152,30 @@ func _on_player_struck(arrow: Arrow) -> void:
 	player.take_hit(Config.enemies.enemy_arrow_damage)
 
 
-func _end(result: Outcome) -> void:
+func _end(ending: Outcome) -> void:
 	if outcome != Outcome.PLAYING:
 		return
-	outcome = result
+	outcome = ending
 	_drawing = false
 	for enemy in enemies:
 		enemy.active = false
+	arrowhead_bar.visible = false
+	if ending == Outcome.CLEARED:
+		trick.stage_cleared()
+	result = StageResult.new(stage_id, ending == Outcome.CLEARED, player.hits_taken, trick.done, _arrows_loosed)
+	var first_stars := SaveService.progress.record(result)
+	await get_tree().create_timer(RESULT_DELAY_SEC, true, false, true).timeout
+	if not is_inside_tree():
+		return
+	result_panel = ResultPanel.new(result, str(stage.trick.get("text", "")), first_stars, stage.name, str(stage.meta.get("hint", "")))
+	result_panel.next_requested.connect(_go_to.bind(next_stage_id()))
+	result_panel.retry_requested.connect(_go_to.bind(stage_id))
+	add_child(result_panel)
+
+
+func _go_to(id: String) -> void:
+	queued_stage_id = id
+	get_tree().reload_current_scene()
 
 
 func _draw() -> void:
@@ -171,10 +210,5 @@ func _draw_hud(size: Vector2) -> void:
 		draw_arc(c, 13.0, 0.0, TAU, 20, INK, 2.0)
 	var status := "%s   ·   knocked down %d / %d   ·   arrows %d" % [stage.name, _enemies_down, enemies.size(), _arrows_loosed]
 	draw_string(font, Vector2(size.x - 820, 52), status, HORIZONTAL_ALIGNMENT_RIGHT, 780, 26, INK)
-	match outcome:
-		Outcome.CLEARED:
-			draw_string(font, Vector2(0, 300), "Stage clear! Tap for the next stage", HORIZONTAL_ALIGNMENT_CENTER, size.x, 64, INK)
-		Outcome.DEFEATED:
-			draw_string(font, Vector2(0, 300), "Knocked out. Tap to try again", HORIZONTAL_ALIGNMENT_CENTER, size.x, 64, RED)
 	var hint := str(stage.meta.get("hint", "Drag back on the right side, release to loose"))
-	draw_string(font, Vector2(32, size.y - 24), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(INK, 0.6))
+	draw_string(font, Vector2(32, 112), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.6))

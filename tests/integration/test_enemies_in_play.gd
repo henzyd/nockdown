@@ -125,3 +125,19 @@ func test_stage_ends_on_defeat() -> void:
 	assert_eq(scene.outcome, scene.Outcome.DEFEATED)
 	for enemy: PegEnemy in scene.enemies:
 		assert_false(enemy.active, "enemies stop once the stage is over")
+
+
+func test_broadhead_bites_harder_but_shoves_less() -> void:
+	var blunt_target := _dummy(800)
+	var broad_target := _dummy(1500)
+	blunt_target.gravity_scale = 0.0
+	broad_target.gravity_scale = 0.0
+	await wait_physics_frames(5)
+	var heads: ArrowheadSet = load("res://data/config/arrowheads.tres")
+	var a := _fire(Vector2(600, STAND_Y), Vector2(1200, 0))
+	a.set_arrowhead(heads.find(&"blunt"))
+	var b := _fire(Vector2(1300, STAND_Y), Vector2(1200, 0))
+	b.set_arrowhead(heads.find(&"broadhead"))
+	await wait_physics_frames(20)
+	assert_gt(3.0 - broad_target.health.health, 3.0 - blunt_target.health.health, "more damage")
+	assert_lt(broad_target.position.x - 1500.0, blunt_target.position.x - 800.0, "less shove")
