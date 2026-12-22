@@ -20,6 +20,7 @@ static func build(stage: StageData, parent: Node, combat: CombatConfig, enemy_co
 	for i in stage.enemies.size():
 		var enemy := _make_enemy(stage.enemies[i], stage, enemy_config, target, i)
 		enemy.position = stage.enemies[i].pos
+		enemy.kind = stage.enemies[i].type
 		parent.add_child(enemy)
 		enemies.append(enemy)
 	return enemies

@@ -27,6 +27,8 @@ var is_down := false
 ## Cleared by the stage when it ends, so nobody keeps shooting.
 var active := true
 var has_shield := false
+## Stage-file enemy type (dummy, archer, shield, runner); set by StageBuilder.
+var kind := "dummy"
 var health: EnemyHealth
 var config: EnemyConfig
 var _toppled_for := 0.0
