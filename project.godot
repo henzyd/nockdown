@@ -14,11 +14,11 @@ config/name="Nockdown"
 config/description="Pull, loose, topple."
 config/version="0.1.0"
 run/main_scene="res://src/gameplay/sandbox_stage.tscn"
-config/features=PackedStringArray("4.8", "GL Compatibility")
 config/quit_on_go_back=false
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.117647, 0.133333, 0.188235, 1)
 boot_splash/show_image=false
+config/icon="res://icon.svg"
 
 [autoload]
 
@@ -41,11 +41,6 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
-
-[physics]
-
-common/physics_ticks_per_second=60
-2d/default_gravity=980.0
 
 [rendering]
 
