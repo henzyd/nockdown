@@ -141,3 +141,19 @@ func test_broadhead_bites_harder_but_shoves_less() -> void:
 	await wait_physics_frames(20)
 	assert_gt(3.0 - broad_target.health.health, 3.0 - blunt_target.health.health, "more damage")
 	assert_lt(broad_target.position.x - 1500.0, blunt_target.position.x - 800.0, "less shove")
+
+
+func test_arrow_flight_matches_the_shot_model() -> void:
+	# Aim preview and enemy aim are pure ballistics; real arrows must agree.
+	var start := Vector2(200, 200)
+	var velocity := Vector2(900, -500)
+	var arrow := Arrow.new(1.5, 1.0)
+	arrow.position = start
+	arrow.linear_velocity = velocity
+	root.add_child(arrow)
+	await wait_physics_frames(60)
+	var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+	var t := 60.0 / float(Engine.physics_ticks_per_second)
+	var expected := ShotModel.position_at(start, velocity, gravity, t)
+	assert_almost_eq(arrow.global_position.x, expected.x, 12.0, "x after 1 s")
+	assert_almost_eq(arrow.global_position.y, expected.y, 12.0, "y after 1 s")

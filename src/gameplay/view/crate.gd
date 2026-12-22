@@ -35,6 +35,17 @@ func _init(p_size := Vector2(110, 90), p_mass := 2.0, p_hits_to_break := 3) -> v
 	body_entered.connect(_on_body_entered)
 
 
+## Breaks at once, whatever its hits (Saw, Anchor). Sturdy crates don't break.
+func break_now() -> void:
+	if hits_to_break <= 0 or is_queued_for_deletion():
+		return
+	hits = hits_to_break
+	Audio.play(&"crate_break")
+	Fx.crate_burst(get_parent(), global_position)
+	broken.emit(self)
+	queue_free()
+
+
 func _on_body_entered(body: Node) -> void:
 	if body is Arrow and not (body as Arrow).from_enemy and hits_to_break > 0:
 		hits += 1
