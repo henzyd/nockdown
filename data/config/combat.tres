@@ -12,6 +12,7 @@ power_exponent = 1.25
 arrow_gravity_scale = 1.0
 arrow_mass = 1.5
 crate_hits_to_break = 3
+crate_mass = 2.0
 preview_fraction = 0.25
 preview_flight_sec = 2.0
 preview_dots = 8

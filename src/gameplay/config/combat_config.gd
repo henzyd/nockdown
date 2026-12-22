@@ -22,6 +22,7 @@ extends Resource
 @export_group("Props")
 ## Arrow hits a standard wooden crate takes before it breaks.
 @export var crate_hits_to_break: int = 3
+@export var crate_mass: float = 2.0
 
 @export_group("Aim preview")
 ## Fraction of the flight time drawn as the aim preview (sight line).
