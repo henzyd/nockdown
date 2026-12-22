@@ -28,6 +28,7 @@ nockdown/
 ├── .gitattributes                Git LFS rules
 ├── addons/gut/                   unit testing
 ├── assets/                       ← binaries, tracked by LFS
+│   ├── sprites/characters/       part SVGs per figure, imported at 2x (§7); made by tools/art/
 │   ├── sprites/ textures/particles/ ui/icons/ audio/{sfx,music}/ fonts/
 │   │                             copied in from the shared library ../assets as needed
 │   ├── licenses/                 a copy of every third-party licence
@@ -50,7 +51,7 @@ nockdown/
 │   ├── ui/                       screens/, components/, theme/, shaders/
 │   ├── audio/                    sound bank and players
 │   └── platform/                 ads/, analytics/ facades
-├── tools/                        headless stage tools (M1)
+├── tools/                        art/ (character SVG source and exporter), stage tools (M1)
 ├── tests/                        GUT: unit/, integration/, stages/, helpers/
 └── docs/                         GDD, ARCHITECTURE, ROADMAP, research (.gdignore)
 ```
@@ -65,15 +66,16 @@ Keep this list short; anything else is a scene-local node.
 |---|---|---|
 | `Config` | `src/autoload/config.gd` | Loads `data/config/combat.tres` and `enemies.tres` once for read-only use (`Config.combat.max_speed`) |
 | `SaveService` | `src/autoload/save_service.gd` | Owns `PlayerProgress` (stars per stage) and keeps it in `user://save.json` (§8) |
+| `Audio` | `src/autoload/audio.gd` | Plays cues from `data/config/sounds.tres` (§9): `Audio.play(&"loose")`, `Audio.play_music(&"music_workshop")` |
 
-Planned when needed: `Audio`, `Haptics`,
+Planned when needed: `Haptics`,
 `Router` (screen navigation), following Sandveyor's versions.
 
 ---
 
 ## 4. The shot, end to end
 
-1. Touch down on the right two-thirds of the screen → drawing starts.
+1. Touch down anywhere except on a button → drawing starts.
 2. Each frame: `FocusMeter.tick(real_dt, drawing)` returns the world time scale; the
    stage sets `Engine.time_scale`.
 3. While drawing: `ShotModel.launch_velocity(drag, viewport_width, config)` and
@@ -117,7 +119,7 @@ bench, stage 1). `data/stages/index.json` lists the play order. Coordinates are 
 
 | Field | Meaning |
 |---|---|
-| `arrowheads` | Optional ids carried (Blunt is always added; at most 2 specials). Missing: the default loadout in `data/config/arrowheads.tres` |
+| `arrowheads` | Optional ids carried (Blunt is always added; at most 3 specials). Missing: the default loadout in `data/config/arrowheads.tres` |
 | `fall_y` | Anything below this line is out of the stage |
 | `player.bow` | Where arrows leave the bow; must be in the left third |
 | `statics[]` | Fixed surfaces: `kind` is `tabletop`, `perch` or `shelf`; `rect` is `[x, y, w, h]` from the top-left |
@@ -148,11 +150,23 @@ Dev shortcut: `godot --path . -- --stage=w01_s003` opens a given stage.
 | `PlayerHealth` | model | Player health and hits taken (for the no-hits star) |
 | `ShotModel.solve_launch` | model | Launch velocity that lands on a target at a fixed speed (enemy aim) |
 | `PegEnemy` | view | Physics figure; scores arrow hits; topple and fall rules. Base for `ArcherEnemy`, `ShieldEnemy`, `RunnerEnemy` |
+| `PegFigureArt` | view | The turned-wood art for one figure kind: stacked part sprites, `set_eyes`, `set_flash`, `set_windup`, `set_aim`, `set_down`. Child of every `PegEnemy` (base on the capsule bottom) and of the stage (the player) |
 | `PlayerHurtbox` | view | `Area2D` on the drawn player that catches enemy arrows |
 | `EnemyConfig` | config | `data/config/enemies.tres`, loaded as `Config.enemies` |
 | `ArrowheadSpec`, `ArrowheadSet` | config | `data/config/arrowheads.tres` (`Config.arrowheads`): weight, bite, uses per stage, colour |
 | `Quiver` | model | Arrowheads carried into one stage, uses left, selection; a new Quiver per stage is the refill |
-| `ArrowheadBar`, `ArrowheadSlot` | UI | The selector column on the left edge |
+| `ArrowheadBar`, `ArrowheadSlot` | UI | The selector: a compact row in the top-right corner |
+
+**Character art.** `tools/art/characters.py` holds the shapes (also used by `build_board.py`
+for the design canvas); `python3 -I tools/art/export_parts.py` writes
+`assets/sprites/characters/<figure>/<part>.svg` for `player`, `dummy`, `archer`, `shield`,
+`runner`: base (runner: `legs`), `body`, `head_dots|sleepy|spiral|x`, `hat` (not the dummy) and
+extras (`quiver`, `cape`, `arm_bow`, `arm_bow_drawn`, `shield`). All parts of a figure share
+one 112 × 154 viewBox whose origin is the centre of the base bottom (y up is negative), so they
+line up when stacked at the same position. The `.import` files set `svg/scale=2.0`; sprites
+draw at node scale 0.5 (`PegFigureArt.ORIGIN` and the exporter's `VIEWBOX` must match). A
+`PegEnemy` stands the figure's base on the bottom of its collision capsule (local y +55); the
+capsule, masses and hit zones are unchanged. Health bar and stun stars are drawn over the art.
 
 Collision layers (`PhysicsLayers`, named in project.godot): world, props, enemies,
 player arrows, enemy arrows, player. Enemy arrows skip enemies; player and enemy arrows
@@ -173,3 +187,35 @@ atomic writes via a `.tmp` file, a flush at the end of any frame with changes an
 pause or close, and a corrupt or too-new file moved aside to `save.json.bad`. Headless runs
 keep progress in memory only.
 
+---
+
+## 9. Sound and hit effects
+
+**Sound.** `data/config/sounds.tres` is a `SoundBank` (same shape as Sandveyor's): cue name →
+stream, volume, and whether it is a jingle or music. Cues with several takes are
+`AudioStreamRandomizer`s, so repeats vary. Code names cues, never files; swap a sound in
+the inspector. `Audio` keeps a pool of 10 players, one jingle player and one looping music
+player, and plays the same cue at most once per 50 ms (a collapsing stack doesn't fire
+twenty thuds). `tests/unit/test_audio_and_fx.gd` scans `src/` for every `Audio.play(&"…")`
+and fails if the bank lacks that cue.
+
+| Moment | Cue |
+|---|---|
+| Start drawing / loose | `draw` / `loose` |
+| Arrow hits a surface or crate | `hit_wood` |
+| Crate cracks / breaks | `crate_crack` / `crate_break` |
+| Arrow hits a peg / a shield | `hit_peg` / `hit_shield` |
+| Peg knocked down | `knockdown` |
+| Archer glint / shot | `glint` / `enemy_loose` |
+| Player hit | `player_hurt` |
+| Clear / defeat | `clear` / `defeat` (jingles), then `applause` after the stars |
+| Star pops (rising pitch) | `star` |
+| Buttons / arrowhead select | `ui_tap` / `select` |
+| Workshop music | `music_workshop` |
+
+**Hit effects.** `Fx` (`src/gameplay/fx/fx.gd`) spawns one-shot `CPUParticles2D` bursts that
+free themselves: `splinters` (wood chips, against the arrow's direction), `dust` (where a
+figure goes down), `sparks` (shield blocks), `twinkle` (head hits) and `crate_burst`. CPU
+particles suit the Compatibility renderer; bursts stay small (6–14 particles, under 0.8 s).
+Textures are Kenney Particle Pack images scaled to 128 px; splinters are a rectangle made
+in code.

@@ -10,8 +10,9 @@ the crates under them or cut the rope that holds them up.
 **Status:** M1 vertical slice in progress. Five Workshop stages are playable on desktop
 (data files in `data/stages/`): drag-to-shoot, focus slow-mo, breakable and sturdy crates,
 hit zones, and three enemy types (peg archer, shield bearer, runner) plus training
-dummies. Blunt and Broadhead arrowheads with a selector. Player health; a result panel with
-three stars (clear, no hits, the stage's trick shot) saved between sessions. 83 passing tests. The design is
+dummies. Blunt and Broadhead arrowheads with a selector. Sound effects, Workshop music and
+hit particles. Player health; a result panel with
+three stars (clear, no hits, the stage's trick shot) saved between sessions. 89 passing tests. The design is
 on the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a); see
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -78,7 +79,7 @@ Open **Editor → Editor Settings → Export → Android** and set the **Java SD
 ### 4. Run
 
 - Open `project.godot` in Godot and press **F5**. The greybox sandbox opens: drag back on
-  the right two-thirds of the screen and release to loose. Time slows while you draw,
+  the screen (anywhere but a button) and release to loose. Time slows while you draw,
   until the brass focus bar runs out. Knock all three pegs down, then tap to reset.
 - From the command line:
 

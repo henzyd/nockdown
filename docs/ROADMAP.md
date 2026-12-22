@@ -23,16 +23,21 @@ and understand knockdown without text.
 - ✅ Player health, defeat and clear flow, three-star result: trick shots per stage, result
   panel, best stars saved (SaveService).
 - Hub screen (Play, side modes greyed out), pause menu.
-- First real art pass: peg figures, crates, stage set, curtains (own work).
-- Starter SFX and fonts from the approved asset list (fonts in; SFX to do).
+- First real art pass (own work): ✅ peg figures (player, dummy, archer, shield bearer, runner:
+  part SVGs from `tools/art/`, `PegFigureArt`); crates, stage set and curtains still to do.
+- ✅ Starter SFX, music, fonts and hit particles from the shared library (docs/ARCHITECTURE.md §9).
 
 ### Placeholders to replace in M1
 
-- `src/gameplay/stage.gd`: player is a drawing, not a body; HUD drawn in code.
-- `src/gameplay/view/surface.gd`: flat colour blocks for the tabletop, perch and shelves.
-- `src/gameplay/view/crate.gd`, `peg_enemy.gd`, `arrow.gd`: flat-shape art; crates vanish on break.
-- `PegEnemy` and its subclasses: flat shapes; no hit sparks, sounds or knock-down animation.
-- Archer glint is a small brass cross; needs a stronger tell once art lands.
+- `src/gameplay/stage.gd`: HUD drawn in code (the player is a static `PegFigureArt`, not a body).
+- `src/gameplay/view/surface.gd`: flat colour blocks for the tabletop, perch and shelves (stage set).
+- `src/gameplay/view/crate.gd`, `arrow.gd`: flat-shape art; crates vanish on break.
+- `RunnerEnemy`: no walk animation (the figure slides); no knock-down animation for any figure
+  (it just tips over as a physics body).
+- Curtains (the stage frame) are not drawn yet.
+- `Audio`: Sound and Music switches exist but aren't saved or shown (settings screen).
+- Sound picks were made by name, not by ear: clear jingle (Pizzicato 03), glint ping, draw
+  and loose sounds need a listen and may be swapped in `data/config/sounds.tres`.
 
 ## M2 · Soft launch
 
