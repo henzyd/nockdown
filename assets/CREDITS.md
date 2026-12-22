@@ -30,6 +30,7 @@ came from.
 | `assets/audio/sfx/tinysized_sfx/` (9 files) | Fantasy Sound Effects (Tinysized SFX) | Vehicle | `opengameart/tinysized-sfx_vehicle/` | [opengameart.org/content/fantasy-sound-effects-tinysized-sfx](https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/sfx/kenney_impact_sounds/` (25 files) | Impact Sounds 1.0 | Kenney | `kenney/impact-sounds/` | [kenney.nl/assets/impact-sounds](https://kenney.nl/assets/impact-sounds) | CC0 1.0 | 2026-12-22 |
 | `assets/audio/sfx/kenney_interface_sounds/` (5 files) | Interface Sounds | Kenney | `kenney/interface-sounds/` | [kenney.nl/assets/interface-sounds](https://kenney.nl/assets/interface-sounds) | CC0 1.0 | 2026-12-22 |
+| `assets/audio/sfx/kenney_ui_audio/` (4 files) | UI Audio | Kenney | `kenney/ui-audio/` | [kenney.nl/assets/ui-audio](https://kenney.nl/assets/ui-audio) | CC0 1.0 | 2026-12-22 |
 
 ## Sprites, textures and UI
 
