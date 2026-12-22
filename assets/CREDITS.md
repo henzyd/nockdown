@@ -7,6 +7,11 @@ Rules: CC0 first; CC-BY and SIL OFL allowed with the credit recorded here; MIT f
 Keep a copy of each licence in `assets/licenses/` and next to the files. Check the
 licence on the asset's own page at download time and record the date.
 
+Every file below was downloaded on 2026-12-22 into quarantine, scanned with ClamAV 1.5.5
+(signatures 28219) as an archive and again after unpacking, checked for executables and
+unsafe paths, and only then copied here. Hashes of the original downloads are in
+`docs/assets/download-manifest.md`.
+
 ## Fonts
 
 | File | Asset | Author | Source | Licence | Added |
