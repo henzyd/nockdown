@@ -1,0 +1,52 @@
+# Godot 4 cache and imports (regenerated on open)
+.godot/
+
+# Export output
+/build/
+/android/
+
+# Signing material: never commit release keystores or passwords
+*.keystore
+*.jks
+export_credentials.cfg
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+
+# Store builds anywhere in the tree
+*.apk
+*.aab
+*.ipa
+
+# Godot-generated translation files (from stray CSV imports)
+*.translation
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Python (research tools in docs/replica-test/tools)
+__pycache__/
+*.pyc
+
+# Local secrets and per-machine settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Raw third-party asset packs (re-downloadable; licences are kept in assets/licenses/)
+/assets/source/vendor/
+
+# Reference-game research screenshots (large, third-party content)
+docs/replica-test/screenshots/
+
+# Python bytecode
+__pycache__/
+*.pyc
