@@ -12,11 +12,11 @@
     { "kind": "shelf", "rect": [900, 520, 700, 24] }
   ],
   "props": [
-    { "type": "iron_crate", "pos": [1560, 935] }
+    { "type": "iron_crate", "pos": [1420, 935] }
   ],
   "enemies": [
     { "type": "runner", "pos": [1250, 464], "patrol": [980, 1520] },
-    { "type": "archer", "pos": [1560, 834] }
+    { "type": "archer", "pos": [1420, 834] }
   ],
   "trick": {
     "type": "arrows_at_most",
