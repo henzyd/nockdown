@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "w01_s008",
+  "name": "Shield wall",
+  "region": "workshop",
+  "fall_y": 1150,
+  "arrowheads": ["blunt", "broadhead"],
+  "player": { "bow": [300, 760] },
+  "statics": [
+    { "kind": "tabletop", "rect": [-200, 980, 2320, 60] },
+    { "kind": "perch", "rect": [200, 820, 180, 160] },
+    { "kind": "shelf", "rect": [1620, 600, 260, 24] }
+  ],
+  "props": [
+    { "type": "iron_crate", "pos": [1460, 935] }
+  ],
+  "enemies": [
+    { "type": "shield", "pos": [1250, 924] },
+    { "type": "archer", "pos": [1460, 834] },
+    { "type": "dummy", "pos": [1750, 544] }
+  ],
+  "trick": {
+    "type": "zone_hit",
+    "zone": "head",
+    "enemy": "shield",
+    "text": "Lob one onto the shield bearer's helm"
+  },
+  "meta": {
+    "hint": "Arc your shots over the shield"
+  }
+}
