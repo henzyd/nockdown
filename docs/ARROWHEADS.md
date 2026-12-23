@@ -121,7 +121,8 @@ then an owned head to carry it there; a second tap on a slot you chose takes its
 opens the shop's Arrows tab; a locked one says the level it reaches the shop. The choice is
 saved with the build, and the level refills its quiver from it on **Start**.
 
-The Workshop's ten levels are teaching levels: their files name the heads they hand out
-(Blunt only in levels 1–4, Blunt and Broadhead in 5–10), and the picker shows them read-only.
-Picking starts with the generated levels. To try any heads on any level:
+Levels 1–5 are teaching levels: their files name the heads they hand out (Blunt only in
+levels 1–4, Blunt and Broadhead in level 5, which teaches it), and the picker shows them
+read-only. Picking starts at level 6, where a new player carries the three free heads
+(Broadhead, Hook-line, Splitter). To try any heads on any level:
 `godot --path . -- --stage=w01_s005 --arrows=hook_line,tack,popper`.

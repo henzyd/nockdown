@@ -24,7 +24,7 @@ and understand knockdown without text.
   docs/ARROWHEADS.md; compact selector row in the top-right corner (Blunt plus up to 3
   specials); stage 5 teaches the Broadhead. Loadout picker in the level briefing (`LoadoutPicker`:
   tap a slot then a head, Suggest, ticks on heads that counter the level; teaching levels
-  1–10 show their own heads read-only). Bought in the shop's Arrows tab.
+  1–5 show their own heads read-only; picking starts at level 6). Bought in the shop's Arrows tab.
 - ✅ Player health, defeat and clear flow, three-star result: trick shots per stage, result
   panel, best stars saved (SaveService).
 - Hub screen (Play, side modes greyed out), pause menu.
@@ -63,9 +63,14 @@ Season 1, Supporter pack, cosmetics shop, regions 4 and 5.
 
 Nockdown ships on both stores. Track these from M1 so nothing blocks submission:
 
-- **Builds:** Android preset exists (`export_presets.cfg`, arm64, AAB for Play upload);
-  add an iOS preset once an Apple Developer team ID is set. 16 KB page-size support for
-  Android 15+ devices (the reference game failed this check on our emulator).
+- **Builds:** ✅ (2026-12-23) Android preset makes a release AAB with the Gradle build
+  (target SDK 36, min SDK 24, arm64 only, no permissions; keystore from environment
+  variables); both native libraries are 16 KB aligned. iOS preset writes an Xcode
+  project (bundle `com.nockdown.game`, iOS 15+, iPhone and iPad, landscape,
+  `ITSAppUsesNonExemptEncryption` false); it compiles unsigned. **Still open:** the Apple
+  team ID in the iOS preset, the release upload key, and a real 1024 px icon (Godot
+  scales the 128 px placeholder `icon.svg` for now). Setup notes for both stores:
+  `~/Documents/projects/prod-setup/nockdown/`.
 - **Identity:** original name, art, UI and copy, so it doesn't fall under either store's
   copycat or impersonation rules (see CLAUDE.md reference-game rules).
 - **Privacy:** privacy policy URL, Play Data safety form, Apple privacy labels; Google UMP

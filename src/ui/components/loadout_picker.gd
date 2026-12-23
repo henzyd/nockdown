@@ -5,8 +5,8 @@ extends VBoxContainer
 ## Below: every special as a tile in a grid, with a teal tick on the ones that counter this
 ## level. Tap a slot to choose it, tap an owned arrow to put it there (tap the chosen slot
 ## again to take its arrow out); for-sale arrows open the shop, locked ones say when they
-## arrive. **Suggest** fills the slots with LoadoutModel.suggest. A teaching level that names
-## its own arrows shows them read-only. Rules live in LoadoutModel and PlayerBuild.
+## arrive. **Suggest** fills the slots with LoadoutModel.suggest. A teaching level (1–5) that
+## names its own arrows shows them read-only. Rules live in LoadoutModel and PlayerBuild.
 
 signal loadout_changed
 signal shop_requested
@@ -86,8 +86,8 @@ func _build() -> void:
 	info_label.custom_minimum_size = Vector2(COLUMNS * (LoadoutTile.SIZE.x + GAP) - GAP, 64)
 	add_child(info_label)
 	if teaching:
-		info_label.text = ("A teaching level: Blunt only. You pick your own arrows once the Workshop is done."
-				if fixed.is_empty() else "A teaching level: you carry these here. You pick your own arrows once the Workshop is done.")
+		info_label.text = ("A teaching level: Blunt only. You pick your own arrows from level 6."
+				if fixed.is_empty() else "A teaching level: you carry these here. You pick your own arrows from level 6.")
 		return
 	info_label.text = "Tap a slot, then an arrow to carry in it. A tick means it counters something here."
 

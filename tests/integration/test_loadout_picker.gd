@@ -1,7 +1,7 @@
 extends GutTest
 ## The loadout picker in the level briefing, pressed like a player would, and the level
-## carrying what was picked (docs/ARROWHEADS.md). Levels 1–10 are teaching stages that name
-## their own arrows, so the picking tests use generated levels.
+## carrying what was picked (docs/ARROWHEADS.md). Levels 1–5 are teaching stages that name
+## their own arrows; picking starts at level 6. Most tests use a generated level.
 
 const STAGE := preload("res://src/gameplay/stage.tscn")
 const PICK_LEVEL := 12
@@ -158,6 +158,17 @@ func test_a_teaching_level_shows_its_own_arrows_read_only() -> void:
 	screen = _briefing_for(1)  # Blunt only
 	assert_null(_slot(screen, 0))
 	assert_string_contains(screen.picker.info_label.text, "Blunt only")
+	assert_string_contains(screen.picker.info_label.text, "from level 6")
+	get_tree().paused = false
+
+
+func test_picking_starts_at_level_6() -> void:
+	for level in range(6, 11):  # the rest of the Workshop is hand-made but not teaching
+		var screen := _briefing_for(level)
+		assert_false(screen.picker.teaching, "level %d lets you pick" % level)
+		assert_not_null(screen.find_child("Trunk", true, false))
+		assert_eq(_slot(screen, 0).spec.id, progress.build.equipped[0])
+		screen.free()
 	get_tree().paused = false
 
 

@@ -87,12 +87,36 @@ Open **Editor → Editor Settings → Export → Android** and set the **Java SD
   /Applications/Godot.app/Contents/MacOS/Godot --path .
   ```
 - On Android: start an emulator or plug in a phone, then use **One-click Deploy** in the
-  editor, or export the **Android** preset to `build/android/nockdown-debug.apk` and
-  install it:
+  editor. The **Android** preset itself exports a store bundle (AAB), which a phone
+  cannot install directly; see "Store builds" below.
 
-  ```bash
-  ~/Library/Android/sdk/platform-tools/adb install -r build/android/nockdown-debug.apk
-  ```
+### Store builds
+
+Both presets are set up for the stores: **Android** builds a signed release AAB with
+the Gradle build (target SDK 36, arm64 only, no permissions), and **iOS** writes an
+Xcode project to `build/ios/` for Xcode to archive. The Gradle build needs the Android
+build template, which is git-ignored (`/android/`); `--install-android-build-template`
+installs it when missing. The release keystore comes from environment variables, never
+from `export_presets.cfg`:
+
+```bash
+export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/Documents/secret-files/android-signing/nockdown-upload.jks
+export GODOT_ANDROID_KEYSTORE_RELEASE_USER=nockdown-upload
+read -s GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD && export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
+```
+
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --install-android-build-template --export-release "Android" build/android/nockdown.aab
+```
+
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --export-release "iOS" build/ios/Nockdown.xcodeproj
+```
+
+The iOS export refuses to run until `application/app_store_team_id` is set in the iOS
+preset. Raise `version/code` (Android) and `application/version` (iOS) by one for every
+upload. Accounts, signing, store setup and listing text live outside this repo, in
+`~/Documents/projects/prod-setup/nockdown/`.
 
 ### 5. Run the tests
 

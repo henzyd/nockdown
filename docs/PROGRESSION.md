@@ -236,7 +236,7 @@ right is the **loadout picker** (`LoadoutPicker`, rules in `LoadoutModel`): Blun
 slots and every special as a tile, a teal tick on each that counters the level (carried or left
 at home), Suggest, and a tap on an unbought arrow opens the shop's Arrows tab. Changing the
 loadout redraws the counter bonus at once and needs no rebuild: the level refills its quiver on
-Start. Teaching levels (1–10) name their own arrows and show them read-only (docs/ARROWHEADS.md). Start is always there; the rating never
+Start. Teaching levels (1–5) name their own arrows; from level 6 the player picks and show them read-only (docs/ARROWHEADS.md). Start is always there; the rating never
 blocks. **Shop** opens the shop over it; if anything was bought the level is rebuilt so the new
 stats count from the first shot.
 
