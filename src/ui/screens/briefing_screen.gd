@@ -10,6 +10,7 @@ extends CanvasLayer
 
 signal start_requested
 signal build_changed
+signal home_requested
 
 const LEFT_WIDTH := 860.0
 const BAR_WIDTH := 640.0
@@ -184,6 +185,11 @@ func _buttons() -> Control:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 32)
+	var home := UiStyle.button("Home", false)
+	home.name = "HomeButton"
+	home.button_down.connect(Audio.ui_tap)
+	home.pressed.connect(func() -> void: home_requested.emit())
+	row.add_child(home)
 	var shop := UiStyle.button("Shop", false)
 	shop.name = "ShopButton"
 	shop.button_down.connect(Audio.ui_tap)

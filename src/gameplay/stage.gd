@@ -5,8 +5,8 @@ extends Node2D
 ## and the level's difficulty shape every number (docs/PROGRESSION.md). When it
 ## ends, the result panel shows the stars and the coins earned.
 # The player is a static PegFigureArt (not a body) standing on the perch; it turns
-# its bow toward the aim while drawing. PLACEHOLDER: HUD is drawn in code until
-# the UI screens land (docs/ROADMAP.md M1).
+# its bow toward the aim while drawing. The pause button (PauseControl) sits in the
+# top-right corner. PLACEHOLDER: the rest of the HUD is drawn in code (docs/ROADMAP.md M1).
 
 enum Outcome { PLAYING, CLEARED, DEFEATED }
 
@@ -28,6 +28,8 @@ const HURT_TINT := Color(1.6, 0.8, 0.75)
 const RESULT_DELAY_SEC := 0.9
 ## Seconds between the last enemy of a wave going down and the next wave arriving.
 const WAVE_DELAY_SEC := 1.2
+## Home leads here (the pause menu, the briefing and the result panel).
+const HUB_SCENE := "res://src/ui/hub.tscn"
 
 ## The stage the next reload opens (set from the result panel).
 static var queued_stage_id := ""
@@ -48,6 +50,7 @@ var arrowhead_bar: ArrowheadBar
 var result: StageResult
 var result_panel: ResultPanel
 var briefing_screen: BriefingScreen
+var pause_control: PauseControl
 var player_art: PegFigureArt
 ## 1-based level number, the level's difficulty, the player's final stats and
 ## the combat and enemy tunables with both applied.
@@ -101,6 +104,11 @@ func _ready() -> void:
 	var hurtbox := PlayerHurtbox.new(stage.bow)
 	hurtbox.struck.connect(_on_player_struck)
 	add_child(hurtbox)
+	pause_control = PauseControl.new("Level %d   ·   %s" % [level_number, stage.name])
+	pause_control.resumed.connect(func() -> void: _last_ticks = Time.get_ticks_usec())
+	pause_control.retry_requested.connect(_go_to.bind(stage_id))
+	pause_control.home_requested.connect(go_home)
+	add_child(pause_control)
 	if show_briefing:
 		_open_briefing()
 
@@ -143,6 +151,7 @@ func _open_briefing() -> void:
 		fill_quiver()
 		_last_ticks = Time.get_ticks_usec())
 	briefing_screen.build_changed.connect(_go_to.bind(stage_id))
+	briefing_screen.home_requested.connect(go_home)
 	add_child(briefing_screen)
 
 
@@ -289,6 +298,7 @@ func _end(ending: Outcome) -> void:
 	for enemy in enemies:
 		enemy.active = false
 	arrowhead_bar.visible = false
+	pause_control.visible = false
 	if ending == Outcome.CLEARED:
 		trick.stage_cleared()
 	result = StageResult.new(stage_id, ending == Outcome.CLEARED, player.hits_taken, trick.done, _arrows_loosed)
@@ -309,6 +319,7 @@ func _end(ending: Outcome) -> void:
 			advice, progress.build.coins)
 	result_panel.next_requested.connect(_go_to.bind(next_stage_id()))
 	result_panel.retry_requested.connect(_go_to.bind(stage_id))
+	result_panel.home_requested.connect(go_home)
 	result_panel.advice_provider = func() -> String: return UpgradeAdvisor.hint(progress.build, difficulty, tags, progress.reached_level())
 	add_child(result_panel)
 
@@ -316,6 +327,12 @@ func _end(ending: Outcome) -> void:
 func _go_to(id: String) -> void:
 	queued_stage_id = id
 	get_tree().reload_current_scene()
+
+
+## Back to the hub, whose Play opens the next level reached.
+func go_home() -> void:
+	queued_stage_id = ""
+	get_tree().change_scene_to_file(HUB_SCENE)
 
 
 func _draw() -> void:
@@ -343,9 +360,23 @@ func _draw_hud(size: Vector2) -> void:
 		var c := Vector2(400 + i * 36, 40)
 		draw_circle(c, 13.0, TEAL if i < player.pips_full() else Color(INK, 0.15))
 		draw_arc(c, 13.0, 0.0, TAU, 20, INK, 2.0)
-	var status := "Level %d   ·   %s   ·   knocked down %d / %d   ·   arrows %d" % [level_number, stage.name, _enemies_down, stage.enemies.size(), _arrows_loosed]
-	draw_string(font, Vector2(0, 52), status, HORIZONTAL_ALIGNMENT_CENTER, size.x, 26, INK)  # top centre: the top right holds the arrowhead row
-	var hint := str(stage.meta.get("hint", "Drag back on the right side, release to loose"))
+	var status := "Level %d · %s · knocked down %d / %d · arrows %d" % [level_number, stage.name, _enemies_down, stage.enemies.size(), _arrows_loosed]
+	_draw_status(font, status, size)
+	var hint := str(stage.meta.get("hint", "Drag back anywhere, release to loose"))
 	draw_string(font, Vector2(32, 112), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.6))
 	var power_line := "Power %d   ·   level threat %d   ·   %s" % [roundi(rating.power), roundi(rating.threat), PowerModel.label(rating.rating)]
 	draw_string(font, Vector2(32, 144), power_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.6))
+
+
+## The status line, centred between the focus and health block (top left) and the arrowhead
+## row and pause button (top right), shrunk to fit if the level's name is long.
+func _draw_status(font: Font, status: String, size: Vector2) -> void:
+	const LEFT := 520.0
+	var right := size.x - PauseControl.MARGIN.x - UiTokens.TOUCH_MIN
+	if arrowhead_bar != null and arrowhead_bar.visible:
+		right = (arrowhead_bar.get_node("Row") as Control).get_global_rect().position.x
+	var width := right - LEFT - 24.0
+	var font_size := 26
+	while font_size > 18 and font.get_string_size(status, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > width:
+		font_size -= 1
+	draw_string(font, Vector2(LEFT, 52), status, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, INK)

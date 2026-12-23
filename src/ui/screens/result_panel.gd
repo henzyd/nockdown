@@ -7,10 +7,12 @@ extends CanvasLayer
 
 signal next_requested
 signal retry_requested
+signal home_requested
 
 const STAR_LABELS := ["Clear the level", "Take no hits"]
-## Three buttons (Try again, Shop, Next level) share one row.
+## Up to four buttons (Home, Try again, Shop, Next level) share one row.
 const BUTTON_WIDTH := 280.0
+const HOME_WIDTH := 220.0
 
 var result: StageResult
 var trick_text := ""
@@ -137,6 +139,12 @@ func _buttons() -> Control:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 32)
+	var home := UiStyle.button("Home", false)
+	home.name = "HomeButton"
+	home.custom_minimum_size.x = HOME_WIDTH
+	home.button_down.connect(Audio.ui_tap)
+	home.pressed.connect(func() -> void: home_requested.emit())
+	row.add_child(home)
 	var retry := UiStyle.button("Try again" if not result.cleared else "Replay", not result.cleared)
 	retry.name = "RetryButton"
 	retry.custom_minimum_size.x = BUTTON_WIDTH

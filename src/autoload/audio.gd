@@ -6,8 +6,9 @@ extends Node
 ##   other off. Jingles (clear, defeat) get one player; music another, looping.
 ## - The same cue plays at most once per MIN_REPEAT_SEC, so a collapsing stack
 ##   of crates doesn't fire twenty thuds in one frame.
-## - SFX and music go to their own buses and can be switched off.
-##   PLACEHOLDER: the switches aren't saved or shown yet (settings screen, M1).
+## - SFX and music go to their own buses and can be switched off. The switches are saved
+##   in PlayerProgress (sound_on, music_on); `apply` reads them, at start and when changed
+##   in the pause menu or the hub's settings (SoundSwitches).
 ## - Keeps playing while the tree is paused, so pause-menu buttons click.
 
 const BANK_PATH := "res://data/config/sounds.tres"
@@ -19,9 +20,15 @@ const MIN_REPEAT_SEC := 0.05
 var sfx_enabled := true
 var music_enabled := true:
 	set(value):
+		if value == music_enabled:
+			return
 		music_enabled = value
-		if _music and not value:
+		if _music == null:
+			return
+		if not value:
 			_music.stop()
+		elif _music.stream != null:
+			_music.play()  # switched back on: the last track picks up again
 
 var _bank: SoundBank
 var _pool: Array[AudioStreamPlayer] = []
@@ -44,6 +51,13 @@ func _ready() -> void:
 		_pool.append(_new_player(SFX_BUS))
 	_jingle = _new_player(SFX_BUS)
 	_music = _new_player(MUSIC_BUS)
+	apply(SaveService.progress)
+
+
+## Takes the saved Sound and Music switches.
+func apply(progress: PlayerProgress) -> void:
+	sfx_enabled = progress.sound_on
+	music_enabled = progress.music_on
 
 
 func has_cue(cue: StringName) -> bool:
@@ -75,9 +89,10 @@ func play(cue: StringName, pitch := 1.0) -> bool:
 	return true
 
 
-## Starts a looping track unless it is already playing.
+## Starts a looping track unless it is already playing. With music off the track is only
+## remembered, so switching music on starts it.
 func play_music(cue: StringName) -> void:
-	if not music_enabled or (_music_cue == cue and _music.playing):
+	if _music_cue == cue and (_music.playing or not music_enabled):
 		return
 	var stream := _bank.stream_for(cue)
 	if stream == null:
@@ -87,7 +102,8 @@ func play_music(cue: StringName) -> void:
 	_music_cue = cue
 	_music.stream = stream
 	_music.volume_db = _bank.volume_for(cue)
-	_music.play()
+	if music_enabled:
+		_music.play()
 
 
 ## A button press. Connect it straight to `button_down`.

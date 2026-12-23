@@ -19,7 +19,7 @@ and understand knockdown without text.
 - ✅ Enemies: peg archer (shoots back with wind-up), shield bearer, runner. Health,
   head/chest/leg hit zones, trip stun. Player health and defeat/retry (stars still to do).
   Stages w01_s002–s004 teach one enemy each.
-- ✅ Progression (docs/PROGRESSION.md): levels (not stages) get harder with a threat curve, enemy boosts, waves capped at five on screen and four shooting, generated levels from 11, coin rewards, gear tiers, eight heroes, special-arrow store data, upgrade advice, map rotation rule. Tested, including a simulation of the whole climb. The **Shop** (Gear, Heroes and Arrows tabs) and the **level briefing** are built and tested (`ShopScreen`, `BriefingScreen`; reached from the briefing and the result panel). **Not yet built:** hero portraits in the shop (rows are text only, `# PLACEHOLDER:` in `shop_screen.gd`, until the hat parts are exported from `tools/art/heroes.py`), a hub or menu to reach the shop outside a level, wiring special arrows beyond Broadhead, and the 60 backdrop maps (approved art still to come).
+- ✅ Progression (docs/PROGRESSION.md): levels (not stages) get harder with a threat curve, enemy boosts, waves capped at five on screen and four shooting, generated levels from 11, coin rewards, gear tiers, eight heroes, special-arrow store data, upgrade advice, map rotation rule. Tested, including a simulation of the whole climb. The **Shop** (Gear, Heroes and Arrows tabs) and the **level briefing** are built and tested (`ShopScreen`, `BriefingScreen`; reached from the briefing and the result panel). The hub reaches the shop outside a level. **Not yet built:** hero portraits in the shop (rows are text only, `# PLACEHOLDER:` in `shop_screen.gd`, until the hat parts are exported from `tools/art/heroes.py`) and the 60 backdrop maps (approved art still to come).
 - ✅ Arrowheads: all 16 heads (Blunt plus 15 specials) and their 12 statuses, built to
   docs/ARROWHEADS.md; compact selector row in the top-right corner (Blunt plus up to 3
   specials); stage 5 teaches the Broadhead. Loadout picker in the level briefing (`LoadoutPicker`:
@@ -27,7 +27,11 @@ and understand knockdown without text.
   1–5 show their own heads read-only; picking starts at level 6). Bought in the shop's Arrows tab.
 - ✅ Player health, defeat and clear flow, three-star result: trick shots per stage, result
   panel, best stars saved (SaveService).
-- Hub screen (Play, side modes greyed out), pause menu.
+- ✅ Hub screen (`HubScreen`, the main scene; approved Screens board): the archer and Change
+  loadout, coin chip, settings (Sound, Music), one big Play for the next level, the side modes
+  greyed out ("Coming soon", `# PLACEHOLDER:` until M2), and the shop's Gear, Heroes and Arrows
+  tabs. Pause button in the level's top-right corner and pause menu (Resume, Try again, Home,
+  Sound, Music); Home on the briefing and the result panel too. Sound and Music are saved.
 - First real art pass (own work): ✅ peg figures (player, dummy, archer, shield bearer, runner:
   part SVGs from `tools/art/`, `PegFigureArt`); crates, stage set and curtains still to do.
 - ✅ Starter SFX, music, fonts and hit particles from the shared library (docs/ARCHITECTURE.md §9).
@@ -40,13 +44,13 @@ and understand knockdown without text.
 
 ### Placeholders to replace in M1
 
-- `src/gameplay/stage.gd`: HUD drawn in code (the player is a static `PegFigureArt`, not a body).
+- `src/gameplay/stage.gd`: HUD drawn in code except the pause button (the player is a static `PegFigureArt`, not a body).
+- `src/ui/screens/hub_screen.gd`: Gauntlet, Daily trick shot and Duel tiles are disabled until M2.
 - `src/gameplay/view/surface.gd`: flat colour blocks for the tabletop, perch and shelves (stage set).
 - `src/gameplay/view/crate.gd`, `arrow.gd`: flat-shape art; crates vanish on break.
 - `RunnerEnemy`: no walk animation (the figure slides); no knock-down animation for any figure
   (it just tips over as a physics body).
 - Curtains (the stage frame) are not drawn yet.
-- `Audio`: Sound and Music switches exist but aren't saved or shown (settings screen).
 - Sound picks were made by name, not by ear: clear jingle (Pizzicato 03), glint ping, draw
   and loose sounds need a listen and may be swapped in `data/config/sounds.tres`.
 

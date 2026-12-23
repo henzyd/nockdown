@@ -15,6 +15,9 @@ var stages: Dictionary = {}
 var highest_level := 0
 ## Coins, gear, heroes and special arrows (docs/PROGRESSION.md).
 var build: PlayerBuild
+## The Sound and Music switches (pause menu and hub settings). Audio reads them.
+var sound_on := true
+var music_on := true
 
 
 func _init() -> void:
@@ -53,6 +56,18 @@ func record(result: StageResult) -> Array[bool]:
 	return first
 
 
+func set_sound(on: bool) -> void:
+	if on != sound_on:
+		sound_on = on
+		changed.emit()
+
+
+func set_music(on: bool) -> void:
+	if on != music_on:
+		music_on = on
+		changed.emit()
+
+
 func stars(stage_id: String) -> Array[bool]:
 	var out: Array[bool] = [false, false, false]
 	if stages.has(stage_id):
@@ -73,13 +88,18 @@ func star_total() -> int:
 
 
 func to_dict() -> Dictionary:
-	return {"stages": stages.duplicate(true), "highest_level": highest_level, "build": build.to_dict()}
+	return {"stages": stages.duplicate(true), "highest_level": highest_level, "build": build.to_dict(),
+			"settings": {"sound": sound_on, "music": music_on}}
 
 
 ## Builds progress from saved data, skipping anything malformed.
 static func from_dict(data: Dictionary) -> PlayerProgress:
 	var progress := PlayerProgress.new()
 	progress.highest_level = maxi(0, int(data.get("highest_level", 0)))
+	var settings: Variant = data.get("settings", {})
+	if settings is Dictionary:  # missing in version 1–2 saves: both switches stay on
+		progress.sound_on = bool(settings.get("sound", true))
+		progress.music_on = bool(settings.get("music", true))
 	var raw_build: Variant = data.get("build", {})
 	if raw_build is Dictionary:
 		progress._set_build(PlayerBuild.from_dict(raw_build))

@@ -1,10 +1,12 @@
 class_name ArrowheadBar
 extends CanvasLayer
 ## The arrowhead selector: one ArrowheadSlot per carried arrowhead, in a
-## compact row in the top-right corner, out of the way of the play area. A
-## draw can start anywhere else on screen. Hidden when only Blunt is carried.
+## compact row in the top-right corner, left of the pause button, out of the way
+## of the play area. A draw can start anywhere else on screen. Hidden when only
+## Blunt is carried.
 
-const MARGIN := Vector2(32, 24)
+## The right margin leaves room for the pause button (PauseControl) and a gap.
+const MARGIN := Vector2(32 + UiTokens.TOUCH_MIN + 20, 24)
 const GAP := 10
 
 var quiver: Quiver

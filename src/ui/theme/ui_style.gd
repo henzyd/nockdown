@@ -48,12 +48,44 @@ static func button(text: String, primary := true) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", font(UiTokens.UI_FONT, 700))
 	b.add_theme_font_size_override("font_size", UiTokens.TEXT_HEADING)
+	style_button(b, primary)
+	return b
+
+
+## Restyles a button as primary (filled teal) or secondary (paper), e.g. a switch turning on.
+static func style_button(b: Button, primary: bool) -> void:
 	var fill := UiTokens.TEAL if primary else UiTokens.PAPER_SOFT
 	var edge := UiTokens.TEAL_DARK if primary else UiTokens.WALNUT
-	var text_color := UiTokens.PAPER_SOFT if primary else UiTokens.INK
-	b.add_theme_stylebox_override("normal", box(fill, edge))
-	b.add_theme_stylebox_override("hover", box(fill.lightened(0.08), edge))
-	b.add_theme_stylebox_override("pressed", box(fill.darkened(0.15), edge))
-	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+	paint_button(b, fill, edge, UiTokens.PAPER_SOFT if primary else UiTokens.INK)
+
+
+## Gives a button its fill, edge and text colour in every state.
+static func paint_button(b: Button, fill: Color, edge: Color, text_color: Color, radius := UiTokens.RADIUS) -> void:
+	b.add_theme_stylebox_override("normal", box(fill, edge, radius))
+	b.add_theme_stylebox_override("hover", box(fill.lightened(0.08), edge, radius))
+	b.add_theme_stylebox_override("pressed", box(fill.darkened(0.15), edge, radius))
+	b.add_theme_stylebox_override("disabled", box(fill, edge, radius))
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
 		b.add_theme_color_override(state, text_color)
-	return b
+
+
+## A centred paper card over a scrim, filling `layer`; returns the card's column to fill.
+static func modal(layer: CanvasLayer, min_width := 900.0) -> VBoxContainer:
+	var scrim := ColorRect.new()
+	scrim.color = UiTokens.SCRIM
+	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(scrim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(center)
+	var card := PanelContainer.new()
+	card.name = "Card"
+	card.custom_minimum_size.x = min_width
+	var card_box := box(UiTokens.PAPER_SOFT, UiTokens.WALNUT, 28, 6)
+	card_box.set_content_margin_all(48)
+	card.add_theme_stylebox_override("panel", card_box)
+	center.add_child(card)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 28)
+	card.add_child(column)
+	return column

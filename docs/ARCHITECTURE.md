@@ -45,10 +45,10 @@ nockdown/
 │   │   ├── config/               Resource classes for tunables (CombatConfig)
 │   │   ├── view/                 physics bodies + drawing: Arrow, Crate, PegEnemy, Surface
 │   │   ├── controller/           input and stage flow (M1)
-│   │   └── stage.*               plays one stage file (main scene for now)
+│   │   └── stage.*               plays one level; Home goes back to the hub
 │   ├── stages/                   StageData, StageCatalog, StageValidator, StageBuilder
 │   ├── meta/                     PlayerProgress; later economy, gear (pure, no Nodes)
-│   ├── ui/                       screens/, components/, theme/, shaders/
+│   ├── ui/                       hub.tscn (main scene), screens/, components/, theme/, shaders/
 │   ├── audio/                    sound bank and players
 │   └── platform/                 ads/, analytics/ facades
 ├── tools/                        art/ (character SVG source and exporter), probe/ (stage reach probe)
@@ -135,7 +135,14 @@ body on screen and above `fall_y`, and no body overlapping a surface or another 
 is fine). `tests/stages/test_shipped_stages.gd` runs every listed stage through all of that,
 then checks that no enemy falls over in the first 1.5 s and that every archer can hit the player.
 
-Dev shortcut: `godot --path . -- --stage=w01_s003` opens a given stage.
+**Screens.** The main scene is `src/ui/hub.tscn` (`HubScreen`): Play opens `stage.tscn` with
+`queued_stage_id` set to the next level reached (`HubModel`). A level's `PauseControl` puts the
+pause button in the top-right corner (the arrowhead row sits to its left) and opens
+`PauseMenu` (Resume, Try again, Home, Sound and Music); the briefing and the result panel have
+Home too. Home is `go_home()`, a scene change back to the hub.
+
+Dev shortcut: `godot --path . -- --stage=w01_s003` (or `--level=12`) skips the hub once and
+opens that level.
 
 **Stage probe.** `tools/probe/stage_probe.tscn` builds a stage again and again, fires one arrow
 per trial across a sweep of angles, speeds and carried arrowheads (enemies don't shoot back),
@@ -196,7 +203,7 @@ done, arrows) from `PlayerHealth` and `TrickTracker`, records it in
 `ResultPanel` (`src/ui/screens/`), built in code from `UiTokens` and `UiStyle`.
 
 `SaveService` (autoload) mirrors Sandveyor's: versioned JSON in `user://save.json`
-(`{ "version": 2, "stages": { id: { "stars": [clear, no_hits, trick], "attempts", "best_arrows" } }, "highest_level": n, "build": { coins, tiers, quiver, heroes, hero, specials, equipped } }`; a version 1 file loads with a fresh build),
+(`{ "version": 3, "stages": { id: { "stars": [clear, no_hits, trick], "attempts", "best_arrows" } }, "highest_level": n, "build": { coins, tiers, quiver, heroes, hero, specials, equipped }, "settings": { sound, music } }`; older files load with a fresh build or both switches on),
 atomic writes via a `.tmp` file, a flush at the end of any frame with changes and on app
 pause or close, and a corrupt or too-new file moved aside to `save.json.bad`. Headless runs
 keep progress in memory only.
@@ -210,7 +217,8 @@ stream, volume, and whether it is a jingle or music. Cues with several takes are
 `AudioStreamRandomizer`s, so repeats vary. Code names cues, never files; swap a sound in
 the inspector. `Audio` keeps a pool of 10 players, one jingle player and one looping music
 player, and plays the same cue at most once per 50 ms (a collapsing stack doesn't fire
-twenty thuds). `tests/unit/test_audio_and_fx.gd` scans `src/` for every `Audio.play(&"…")`
+twenty thuds). The Sound and Music switches (`SoundSwitches`, in the pause menu and the hub's
+settings) are saved in `PlayerProgress` and read by `Audio.apply`. `tests/unit/test_audio_and_fx.gd` scans `src/` for every `Audio.play(&"…")`
 and fails if the bank lacks that cue.
 
 | Moment | Cue |

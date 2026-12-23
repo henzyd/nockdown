@@ -7,12 +7,13 @@ You are a carved wooden archer on a tabletop toy theatre. Drag back to aim (time
 while you draw), release to loose, and knock rival peg-figures off their perches, topple
 the crates under them or cut the rope that holds them up.
 
-**Status:** M1 vertical slice in progress. Ten Workshop stages are playable on desktop
-(data files in `data/stages/`): drag-to-shoot, focus slow-mo, breakable and sturdy crates,
-hit zones, and three enemy types (peg archer, shield bearer, runner) plus training
-dummies. Blunt and Broadhead arrowheads with a selector. Sound effects, Workshop music and
-hit particles. Player health; a result panel with
-three stars (clear, no hits, the stage's trick shot) saved between sessions. 102 passing tests. The design is
+**Status:** M1 vertical slice in progress. The game opens on the hub (Play, the shop's
+Gear, Heroes and Arrows tabs, settings); levels have a pause menu. Ten hand-made Workshop
+levels (`data/stages/`), then generated levels without end: drag-to-shoot, focus slow-mo,
+breakable and sturdy crates, hit zones, three enemy types, 16 arrowheads picked in the level
+briefing, gear, heroes and coins. Sound effects, Workshop music and hit particles. A result
+panel with three stars (clear, no hits, the level's trick shot), all saved between sessions.
+Run the GUT suite for the current test count. The design is
 on the [design canvas](https://claude.ai/artifact/AKMW4wAq8Ffq9z8oxXee6a); see
 [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -78,9 +79,11 @@ Open **Editor → Editor Settings → Export → Android** and set the **Java SD
 
 ### 4. Run
 
-- Open `project.godot` in Godot and press **F5**. The greybox sandbox opens: drag back on
-  the screen (anywhere but a button) and release to loose. Time slows while you draw,
-  until the brass focus bar runs out. Knock all three pegs down, then tap to reset.
+- Open `project.godot` in Godot and press **F5**. The hub opens; **Play** starts the next
+  level. In a level, drag back on the screen (anywhere but a button) and release to loose.
+  Time slows while you draw, until the brass focus bar runs out. The button in the top-right
+  corner (or Esc / Android back) pauses. `-- --level=12` or `-- --stage=w01_s003` after the
+  command below skips the hub and opens that level.
 - From the command line:
 
   ```bash

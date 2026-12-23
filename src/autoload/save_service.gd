@@ -13,7 +13,7 @@ extends Node
 
 signal saved
 
-const VERSION := 2  # 2: adds the player's build (coins, gear, heroes) and highest_level
+const VERSION := 3  # 2: adds the player's build (coins, gear, heroes) and highest_level; 3: settings
 const DEFAULT_PATH := "user://save.json"
 
 var progress: PlayerProgress
@@ -47,7 +47,7 @@ static func load_progress(file_path: String) -> PlayerProgress:
 	if not (version is int or version is float) or int(version) > VERSION:
 		_quarantine(file_path, "unsupported version %s" % version)
 		return PlayerProgress.new()
-	# Version 1 saves have no build or highest_level: from_dict starts those fresh.
+	# Older saves lack the build, highest_level or settings: from_dict starts those fresh.
 	return PlayerProgress.from_dict(parsed)
 
 
